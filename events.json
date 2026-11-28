@@ -1,0 +1,30 @@
+{
+  "status": "snapshot",
+  "updated_at": "2026-11-28",
+  "events": [
+    {
+      "title": "雪境初臨｜屬於我們的第一個冬天",
+      "start": "2026-11-19",
+      "end": "2026-12-10",
+      "url": "https://tw.maplestar.io/news/events/444fa81c-9585-403b-9838-de9f61876c59"
+    },
+    {
+      "title": "蕾雅的公會每日禮物簽到活動 S3",
+      "start": "2026-11-19",
+      "end": "2026-12-17",
+      "url": "https://tw.maplestar.io/news/events/b833c3a2-7528-4a16-b46c-6c6ab8a7892c"
+    },
+    {
+      "title": "微微安的每日禮物 S5",
+      "start": "2026-11-19",
+      "end": "2026-12-17",
+      "url": "https://tw.maplestar.io/news/events/d6609170-661a-412e-9cf4-935e34f97b6f"
+    },
+    {
+      "title": "菖蒲成長助力活動 — 赤紅之花的槍聲",
+      "start": "2026-10-29",
+      "end": "2026-12-03",
+      "url": "https://tw.maplestar.io/news/events/51274cf0-b636-4cc6-bfda-6e0f80c0bb0b"
+    }
+  ]
+}
