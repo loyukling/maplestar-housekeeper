@@ -15,6 +15,16 @@
 #quest-panel .reward small{font-size:11px}
 #quest-panel .outline{font-size:12px;padding:9px 5px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:380px){#quest-panel{padding:10px;column-gap:8px}#quest-panel .quest-group+.quest-group{padding-left:8px}#quest-panel .quest-group label{font-size:12px;gap:5px}#quest-panel .quest-heading h3{font-size:15px}#quest-panel .quest-heading small{font-size:10px}#quest-panel .quest-group>p{font-size:12px}#quest-panel .reward h3{font-size:12px}}
+
+/* Responsive activity cards: two columns with independent card content. */
+#coupon-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:12px 0}
+#coupon-events>.coupon-event{margin:0;min-width:0;padding:12px}
+#coupon-events>.coupon-event h4{line-height:1.4}
+#coupon-events>.coupon-event ul{padding-left:16px}
+#coupon-events>.coupon-event a{display:inline-block;margin-top:5px}
+#coupon-events>p{grid-column:1/-1}
+@media(max-width:420px){#coupon-events{gap:8px}#coupon-events>.coupon-event{padding:9px}#coupon-events>.coupon-event h4{font-size:14px}#coupon-events>.coupon-event p,#coupon-events>.coupon-event li,#coupon-events>.coupon-event a{font-size:12px}}
+@media(max-width:340px){#coupon-events{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main><header><img src="assets/fanzy_header.png" alt="黃貓貓森林小屋"><div class="banner"><h1>🍁 黃貓貓冒險小屋 🍁</h1><small>MAPLESTAR · 羅貓貓專屬</small><p id="today"></p></div></header><section id="virtual-pet" aria-labelledby="pet-title">
 <div class="pet-card">
 <div class="pet-stage" id="pet-stage" data-action="idle">
