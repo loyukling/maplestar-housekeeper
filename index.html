@@ -50,6 +50,24 @@ main{width:100%;max-width:none;margin:0 auto;padding:clamp(12px,2vw,28px)}
  main{gap:20px}
 }
 @media(min-width:1750px){#coupon-events{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Balanced dashboard: shared row height, bounded scalable pet scenery. */
+@media(min-width:760px){
+ main{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:start}
+ main>#virtual-pet{align-self:stretch;display:flex;flex-direction:column;min-width:0}
+ #virtual-pet .pet-card{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+ #virtual-pet .pet-stage{flex:1 1 auto;aspect-ratio:auto;height:clamp(260px,22vw,400px);min-height:260px}
+ #virtual-pet .pet-body,#virtual-pet .pet-actions,#virtual-pet .pet-note{flex:none}
+ #virtual-pet .pet-character{scale:1.4}
+ main>#dashboard-side{align-self:stretch}
+ #dashboard-side>#coupon-panel{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+ #coupon-events,#events{align-items:stretch}
+ #coupon-events>.coupon-event{display:flex;flex-direction:column}
+ #coupon-events>.coupon-event>a{align-self:flex-start;margin-top:auto}
+}
+@media(min-width:600px) and (max-width:759px){
+ #virtual-pet .pet-stage{height:360px;aspect-ratio:auto;min-height:230px}
+}
 </style></head><body><main><header><img src="assets/fanzy_header.png" alt="黃貓貓森林小屋"><div class="banner"><h1>🍁 黃貓貓冒險小屋 🍁</h1><small>MAPLESTAR · 羅貓貓專屬</small><p id="today"></p></div></header><section id="virtual-pet" aria-labelledby="pet-title">
 <div class="pet-card">
 <div class="pet-stage" id="pet-stage" data-action="idle">
