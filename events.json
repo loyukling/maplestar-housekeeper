@@ -1,30 +1,330 @@
 {
-  "status": "snapshot",
-  "updated_at": "2026-11-28",
+  "status": "verified",
+  "updated_at": "2026-12-27",
+  "source": "https://www.tw.maplestar.io/zh-tw/news/events",
   "events": [
     {
       "title": "雪境初臨｜屬於我們的第一個冬天",
       "start": "2026-11-19",
-      "end": "2026-12-10",
-      "url": "https://tw.maplestar.io/news/events/444fa81c-9585-403b-9838-de9f61876c59"
+      "end": "2026-12-17",
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/444fa81c-9585-403b-9838-de9f61876c59",
+      "id": "444fa81c-9585-403b-9838-de9f61876c59",
+      "kind": "official_event",
+      "listed": false,
+      "rewardNote": "官網 12/17 更新公告確認活動結束；完整獎勵表尚未取得。",
+      "rewardStatus": "unknown"
     },
     {
       "title": "蕾雅的公會每日禮物簽到活動 S3",
       "start": "2026-11-19",
       "end": "2026-12-17",
-      "url": "https://tw.maplestar.io/news/events/b833c3a2-7528-4a16-b46c-6c6ab8a7892c"
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/b833c3a2-7528-4a16-b46c-6c6ab8a7892c",
+      "id": "b833c3a2-7528-4a16-b46c-6c6ab8a7892c",
+      "kind": "official_event",
+      "listed": false,
+      "rewardNote": "歷史活動，尚未取得完整獎勵表。",
+      "rewardStatus": "unknown"
     },
     {
       "title": "微微安的每日禮物 S5",
       "start": "2026-11-19",
       "end": "2026-12-17",
-      "url": "https://tw.maplestar.io/news/events/d6609170-661a-412e-9cf4-935e34f97b6f"
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/d6609170-661a-412e-9cf4-935e34f97b6f",
+      "id": "d6609170-661a-412e-9cf4-935e34f97b6f",
+      "kind": "official_event",
+      "listed": false,
+      "rewardNote": "歷史活動，尚未取得完整獎勵表。",
+      "rewardStatus": "unknown"
     },
     {
       "title": "菖蒲成長助力活動 — 赤紅之花的槍聲",
       "start": "2026-10-29",
       "end": "2026-12-03",
-      "url": "https://tw.maplestar.io/news/events/51274cf0-b636-4cc6-bfda-6e0f80c0bb0b"
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/51274cf0-b636-4cc6-bfda-6e0f80c0bb0b",
+      "id": "51274cf0-b636-4cc6-bfda-6e0f80c0bb0b",
+      "kind": "official_event",
+      "listed": false,
+      "rewardNote": "歷史活動，尚未取得完整獎勵表。",
+      "rewardStatus": "unknown"
+    },
+    {
+      "id": "ef249c4a-241f-4513-82cd-3cc8224ff14a",
+      "title": "12/17 更新",
+      "start": "2026-12-16",
+      "end": "2027-01-27",
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/ef249c4a-241f-4513-82cd-3cc8224ff14a",
+      "kind": "official_event",
+      "listed": true,
+      "rewardStatus": "unknown",
+      "rewardNote": "官網活動列表已確認；獎勵數量未能由公開正文核實。"
+    },
+    {
+      "id": "d0731fc5-93aa-4e70-a780-4e96dc695e09",
+      "title": "露西亞的可疑卷軸📜",
+      "start": "2026-07-09",
+      "end": null,
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/d0731fc5-93aa-4e70-a780-4e96dc695e09",
+      "kind": "official_event",
+      "listed": true,
+      "rewardStatus": "unknown",
+      "rewardNote": "官網活動列表已確認；獎勵數量未能由公開正文核實。"
+    },
+    {
+      "id": "2e07a43a-2d06-45be-bd99-25b5295efdd4",
+      "title": "露西亞的可疑箱子",
+      "start": "2026-05-21",
+      "end": null,
+      "url": "https://www.tw.maplestar.io/zh-tw/news/events/2e07a43a-2d06-45be-bd99-25b5295efdd4",
+      "kind": "official_event",
+      "listed": true,
+      "rewardStatus": "unknown",
+      "rewardNote": "官網活動列表已確認；獎勵數量未能由公開正文核實。"
+    },
+    {
+      "id": "patch-2026-12-17-0",
+      "title": "北極村",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-1",
+      "title": "讓麋鹿的紅鼻子發光吧！",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-2",
+      "title": "失蹤的 Merry Christmas 麋鹿？",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-3",
+      "title": "幸福村聖誕樹裝飾大賽",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-4",
+      "title": "魯皮的幸福聖誕商店",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-5",
+      "title": "成為溫暖聖誕節的聖誕老公公吧！",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-6",
+      "title": "特別簽到活動",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-7",
+      "title": "每日簽到活動",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-8",
+      "title": "新手冒險家成長助力活動",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-9",
+      "title": "回歸冒險家成長助力活動",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-10",
+      "title": "世界整合星火燃燒",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-11",
+      "title": "HotTime就和楓星一起～",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-12",
+      "title": "必魯的特別裝備交換所",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-13",
+      "title": "夜光成長助力活動",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-14",
+      "title": "公會本部的歡迎計畫",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "patch-2026-12-17-15",
+      "title": "歲末年初秘密HotTime",
+      "kind": "announced_event",
+      "announced": "2026-12-17",
+      "start": null,
+      "end": null,
+      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "rewardStatus": "unknown",
+      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+    },
+    {
+      "id": "maintenance-2026-12-17",
+      "title": "12/17 維護補償",
+      "kind": "compensation",
+      "announced": "2026-12-14",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "url": "https://ww.tw.maplestar.io/zh-tw/news/notices/0f199c9c-00fe-4e47-ab8e-8f95799e7e64",
+      "rewardStatus": "documented_partial",
+      "rewardNote": "官方公告列明獎勵；經驗券時間與領取期限未公布。",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券",
+          "quantity": 3,
+          "coupon": true,
+          "multiplier": 2,
+          "duration": null,
+          "unit": "張"
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 3,
+          "unit": "張"
+        }
+      ]
+    },
+    {
+      "id": "maintenance-extension-2026-12-17",
+      "title": "12/17 維護延長補償",
+      "kind": "compensation",
+      "announced": "2026-12-17",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "url": "https://www.tw.maplestar.io/zh-tw/news/notices/67d8c580-f4b3-4f39-80e3-1a75dfec7684",
+      "rewardStatus": "documented_partial",
+      "rewardNote": "獨立維護延長公告；經驗券時間與領取期限未公布。",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券",
+          "quantity": 1,
+          "coupon": true,
+          "multiplier": 2,
+          "duration": null,
+          "unit": "張"
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 1,
+          "unit": "張"
+        }
+      ]
+    },
+    {
+      "id": "guild-2026-12-18",
+      "title": "公會每日簽到活動補償",
+      "kind": "compensation",
+      "announced": "2026-12-18",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "url": "https://www.tw.maplestar.io/zh-tw/news/notices/ddcbe2e9-c4d5-4447-9fc7-9fb1fa59e4ec",
+      "rewardStatus": "documented_partial",
+      "rewardNote": "近 30 天登入者；已領取者不重發。下次維護發放，未公布經驗券。",
+      "rewards": [
+        {
+          "name": "公會點數 GP",
+          "quantity": 200,
+          "unit": ""
+        }
+      ]
     }
   ]
 }
