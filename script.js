@@ -60,13 +60,19 @@ function refreshQuestPeriods(){const today=questDate(),weeklyStart=weekStart();i
 refreshQuestPeriods();setInterval(refreshQuestPeriods,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQuestPeriods();});
 window.addEventListener('storage',e=>{for(const state of [dailyState,weeklyState]){if(e.key===state.key){const incoming=readQuestState(state.key,state.items.length);if(incoming){state.done=incoming;renderQuestState(state);}}}});
 let data;function el(tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x;}
-function render(){const now=day(),[y,m]=now.split('-').map(Number),first=now.slice(0,7)+'-01',lastDay=new Date(Date.UTC(y,m,0)).toISOString().slice(0,10);$('today').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:zone,dateStyle:'full'}).format(new Date());$('month').textContent='📜 '+m+'月活動公告板';refreshQuestPeriods();if(!data)return;
- const events=data.events.filter(e=>(!e.kind||e.kind==='official_event')&&typeof e.start==='string'&&e.start<=lastDay&&(e.end?e.end>=first:e.listed===true)).sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999'));
+function activeBoardEvent(e,today,clock){
+ if(e.kind&&e.kind!=='official_event')return false;
+ if(typeof e.start!=='string'||e.start>today)return false;
+ if(!e.end)return e.listed===true;
+ return e.end>today||(e.end===today&&(!e.endTime||clock<e.endTime));
+}
+function render(){const now=day(),m=Number(now.slice(5,7)),clock=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());$('today').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:zone,dateStyle:'full'}).format(new Date());$('month').textContent='📜 '+m+'月活動公告板';refreshQuestPeriods();if(!data)return;
+ const events=data.events.filter(e=>activeBoardEvent(e,now,clock)).sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999'));
  $('total').textContent=events.length;$('ending').textContent=events.filter(e=>e.end&&e.start<=now&&ordinal(e.end)-ordinal(now)>=0&&ordinal(e.end)-ordinal(now)<=7).length;
- $('status').textContent='官網活動列表資料：'+(data.updated_at||'未知')+' · '+(data.status==='verified'?'已重新擷取；個別獎勵請見上方明細。':'尚未重新驗證。');
- const root=$('events');root.replaceChildren();if(!events.length)root.append(el('section','目前沒有已收錄的本月活動。'));
- for(const e of events){const left=e.end?ordinal(e.end)-ordinal(now):null,s=document.createElement('section');s.append(el('h2',e.title),el('p',left!==null&&left<0?'活動已結束':e.start>now?'即將開始':'● 活動進行中','state'),el('p','📅 活動日期：'+e.start+' – '+(e.end||'截止日未公告'),'date'));
- const d=el('div','', 'days'+(left!==null&&left>=0&&left<=7?' soon':''));d.append(el('small',left!==null&&left<0?'活動已結束':e.start>now?'距離開始':left===null?'截止日期':'冒險倒數'),el('strong',left===null||left<0?'—':(e.start>now?ordinal(e.start)-ordinal(now):left)+' 天'));s.append(d);
+ $('status').textContent='官網活動列表資料：'+(data.updated_at||'未知')+' · '+(data.status==='verified'?'僅顯示進行中活動；個別獎勵請見上方明細。':'尚未重新驗證。');
+ const root=$('events');root.replaceChildren();if(!events.length)root.append(el('section','目前沒有進行中的活動。'));
+ for(const e of events){const left=e.end?ordinal(e.end)-ordinal(now):null,s=document.createElement('section');s.append(el('h2',e.title),el('p','● 活動進行中','state'),el('p','📅 活動日期：'+e.start+' – '+(e.end||'截止日未公告'),'date'));
+ const d=el('div','', 'days'+(left!==null&&left>=0&&left<=7?' soon':''));d.append(el('small',left===null?'截止日期':'冒險倒數'),el('strong',left===null?'—':left+' 天'));s.append(d);
  try{const u=new URL(e.url);if(u.protocol==='https:'&&['maplestar.io','www.maplestar.io','tw.maplestar.io','www.tw.maplestar.io','ww.tw.maplestar.io'].includes(u.hostname)){const a=el('a','查看官方活動公告 ↗','link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';s.append(a);}}catch{}root.append(s);}}
 async function refresh(){try{const r=await fetch('events.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);data=await r.json();render();}catch{$('status').textContent='無法讀取活動資料，請稍後重試。';}}render();refresh();setInterval(()=>{render();refresh()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();refresh();}});
 
