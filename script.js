@@ -43,19 +43,20 @@ const affectionGroups=[
 ];
 // A date-seeded choice is stable on reload and cannot repeat on consecutive days.
 function dailyAffection(date){const n=ordinal(date),group=affectionGroups[((n%2)+2)%2];let x=(n^0x9e3779b9)>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);x=(x^(x>>>15))>>>0;return group[x%group.length];}
-function weekStart(date){const n=ordinal(date),dow=new Date(n*86400000).getUTCDay();return new Date((n-((dow+6)%7))*86400000).toISOString().slice(0,10);}
-function weekEnd(start){return new Date((ordinal(start)+6)*86400000).toISOString().slice(0,10);}
+// MapleStar weekly reset: Thursday 08:00 Asia/Taipei (also Singapore).
+function weekStart(now=Date.now()){const shiftedDate=petDate(now-8*HOUR),n=ordinal(shiftedDate),dow=new Date(n*86400000).getUTCDay();return new Date((n-((dow+3)%7))*86400000).toISOString().slice(0,10);}
+function weekEnd(start){return new Date((ordinal(start)+7)*86400000).toISOString().slice(0,10);}
 const dailyState={period:'',key:'',items:[],done:[],root:'quests',count:'count',bar:'questbar'};
 const weeklyState={period:'',key:'',items:weeklyQuests,done:[],root:'weekly-quests',count:'weekly-count',bar:'weekly-questbar'};
 function readQuestState(key,size){try{const v=JSON.parse(localStorage.getItem(key));if(Array.isArray(v)&&v.length===size&&v.every(x=>typeof x==='boolean'))return v;}catch{}return null;}
 function writeQuestState(state){try{localStorage.setItem(state.key,JSON.stringify(state.done));}catch{}}
 function updateQuestProgress(state){const n=state.done.filter(Boolean).length,total=state.items.length,complete=n===total;$(state.count).textContent=n+'/'+total;$(state.bar).value=n;if(state===dailyState){$('rewardtitle').textContent=complete?'🏆 恭喜完成所有任務！':'🎁 今日任務獎勵';$('rewardnote').textContent=complete?'成功解鎖永久愛情祝福！':'完成所有任務即可解鎖';}else{$('weekly-rewardtitle').textContent=complete?'🏆 本週冒險完成！':'本週冒險進度';$('weekly-rewardnote').textContent=complete?'羅貓貓本週辛苦了！♡':'完成所有每週任務';}}
 function renderQuestState(state){const root=$(state.root),period=state.period;root.replaceChildren();state.items.forEach((q,i)=>{const label=document.createElement('label'),box=document.createElement('input'),name=document.createElement('span');box.type='checkbox';box.checked=state.done[i];if(state===dailyState&&i===0){name.append(document.createTextNode('陪伴'));const strong=document.createElement('strong');strong.textContent='黃貓貓';name.append(strong);}else name.textContent=q;box.onchange=()=>{refreshQuestPeriods();if(period!==state.period)return;state.done[i]=box.checked;writeQuestState(state);updateQuestProgress(state);};label.append(box,name);root.append(label);});updateQuestProgress(state);}
-function loadQuestState(state,period){state.period=period;state.key=(state===dailyState?'maple-daily-quests-v2-':'maple-weekly-quests-v1-')+period;state.items=state===dailyState?[...dailyBase,dailyAffection(period)]:weeklyQuests;let stored=readQuestState(state.key,state.items.length);
- if(!stored){stored=state.items.map(()=>false);if(state===dailyState){const legacy=readQuestState('maple-quests-'+period,5);if(legacy)stored[1]=legacy[1];}state.done=stored;writeQuestState(state);}else state.done=stored;
- if(state===weeklyState)$('week-period').textContent=period+' ～ '+weekEnd(period)+' · 每週一重置';renderQuestState(state);
+function loadQuestState(state,period){state.period=period;state.key=(state===dailyState?'maple-daily-quests-v2-':'maple-weekly-quests-v2-')+period;state.items=state===dailyState?[...dailyBase,dailyAffection(period)]:weeklyQuests;let stored=readQuestState(state.key,state.items.length);
+ if(!stored){stored=state.items.map(()=>false);if(state===dailyState){const legacy=readQuestState('maple-quests-'+period,5);if(legacy)stored[1]=legacy[1];}else if(period==='2026-12-24'){stored=readQuestState('maple-weekly-quests-v1-2026-12-21',4)||stored;}state.done=stored;writeQuestState(state);}else state.done=stored;
+ if(state===weeklyState)$('week-period').textContent=period+' 08:00 ～ '+weekEnd(period)+' 08:00 · 每週四早上 8 點重置（台灣時間）';renderQuestState(state);
 }
-function refreshQuestPeriods(){const today=day(),monday=weekStart(today);if(dailyState.period!==today)loadQuestState(dailyState,today);if(weeklyState.period!==monday)loadQuestState(weeklyState,monday);}
+function refreshQuestPeriods(){const today=day(),weeklyStart=weekStart();if(dailyState.period!==today)loadQuestState(dailyState,today);if(weeklyState.period!==weeklyStart)loadQuestState(weeklyState,weeklyStart);}
 function resetQuestState(state){refreshQuestPeriods();state.done=state.items.map(()=>false);writeQuestState(state);renderQuestState(state);}
 $('reset').onclick=()=>resetQuestState(dailyState);$('weekly-reset').onclick=()=>resetQuestState(weeklyState);refreshQuestPeriods();setInterval(refreshQuestPeriods,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQuestPeriods();});
 window.addEventListener('storage',e=>{for(const state of [dailyState,weeklyState]){if(e.key===state.key){const incoming=readQuestState(state.key,state.items.length);if(incoming){state.done=incoming;renderQuestState(state);}}}});
