@@ -55,8 +55,8 @@
       "url": "https://www.tw.maplestar.io/zh-tw/news/events/ef249c4a-241f-4513-82cd-3cc8224ff14a",
       "kind": "official_event",
       "listed": true,
-      "rewardStatus": "unknown",
-      "rewardNote": "官網活動列表已確認；獎勵數量未能由公開正文核實。"
+      "rewardStatus": "parent",
+      "rewardNote": "完整活動分項已列於下方；本項不重複計入。"
     },
     {
       "id": "d0731fc5-93aa-4e70-a780-4e96dc695e09",
@@ -83,178 +83,557 @@
     {
       "id": "patch-2026-12-17-0",
       "title": "北極村",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
       "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "rewardNote": "活動區域與任務入口；未獨立確認完整獎勵表。",
+      "endTime": "08:00",
+      "rewards": []
     },
     {
       "id": "patch-2026-12-17-1",
       "title": "讓麋鹿的紅鼻子發光吧！",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "no_coupon_listed",
+      "rewardNote": "公告獎勵表未列經驗加倍券。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "紅鼻子",
+          "quantity": 1,
+          "unit": "",
+          "condition": ""
+        },
+        {
+          "name": "卷軸",
+          "quantity": 1,
+          "unit": "",
+          "condition": ""
+        },
+        {
+          "name": "方塊",
+          "quantity": 20,
+          "unit": "個",
+          "condition": "每日"
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-2",
       "title": "失蹤的 Merry Christmas 麋鹿？",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "等級 30 以上；每帳號一次，找齊 14 隻麋鹿。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 1.5 倍券（15 分鐘）",
+          "quantity": 14,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 1.5,
+          "duration": 15,
+          "condition": "每找到一隻 1 張，共 14 隻"
+        },
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 1,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "找齊全部 14 隻"
+        },
+        {
+          "name": "瞬移道具",
+          "quantity": 14,
+          "unit": "個",
+          "condition": ""
+        },
+        {
+          "name": "寵物（7 日）",
+          "quantity": 1,
+          "unit": "",
+          "condition": ""
+        },
+        {
+          "name": "聖誕禮物",
+          "quantity": 100,
+          "unit": "個",
+          "condition": ""
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 1,
+          "unit": "張",
+          "condition": ""
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-3",
       "title": "幸福村聖誕樹裝飾大賽",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "no_coupon_listed",
+      "rewardNote": "參賽及評選獎勵；公告表未列經驗加倍券。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "里程（入選）",
+          "quantity": 10000,
+          "unit": "",
+          "condition": ""
+        },
+        {
+          "name": "里程（第 1 名）",
+          "quantity": 100000,
+          "unit": "",
+          "condition": ""
+        },
+        {
+          "name": "里程（第 2 名）",
+          "quantity": 50000,
+          "unit": "",
+          "condition": ""
+        },
+        {
+          "name": "里程（第 3 名）",
+          "quantity": 30000,
+          "unit": "",
+          "condition": ""
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-4",
       "title": "魯皮的幸福聖誕商店",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "每帳號每週可兌換 2 張，每張需 10 個聖誕禮物；完整活動約六週，12 張為六次兌換的估算，官方未列每週刷新時刻。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 12,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "每週最多 2 張；六週估算"
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 2,
+          "unit": "張",
+          "condition": "每週"
+        },
+        {
+          "name": "瞬移道具",
+          "quantity": 2,
+          "unit": "個",
+          "condition": "每週"
+        },
+        {
+          "name": "護身符",
+          "quantity": 2,
+          "unit": "個",
+          "condition": "每週"
+        },
+        {
+          "name": "復活道具",
+          "quantity": 1,
+          "unit": "個",
+          "condition": "每週"
+        },
+        {
+          "name": "廣播道具",
+          "quantity": 1,
+          "unit": "個",
+          "condition": "每週"
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-5",
       "title": "成為溫暖聖誕節的聖誕老公公吧！",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "全服達成 25%、50%、75% 各領 2 張。進度結算 12/31 08:00；領獎至 1/28 維護。另有個人襪子收集獎。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（15 分鐘）",
+          "quantity": 6,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 15,
+          "condition": "全服三階段各達標；領取月份不固定"
+        },
+        {
+          "name": "裝飾",
+          "quantity": 2,
+          "unit": "個",
+          "condition": "150 個襪子"
+        },
+        {
+          "name": "椅子",
+          "quantity": 1,
+          "unit": "個",
+          "condition": "300 個襪子"
+        },
+        {
+          "name": "勳章",
+          "quantity": 1,
+          "unit": "個",
+          "condition": "600 個襪子"
+        },
+        {
+          "name": "成長藥水",
+          "quantity": 1,
+          "unit": "個",
+          "condition": "全服 100%"
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-6",
       "title": "特別簽到活動",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "等級 70 以上；特別簽到 14 天，依實際完成日領取。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 2,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "第 2、9 天各 1 張"
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 2,
+          "unit": "張",
+          "condition": "第 3、10 天"
+        },
+        {
+          "name": "其他獎勵：樂園入場券、擴充、服裝、道具",
+          "condition": "依簽到天數",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-7",
       "title": "每日簽到活動",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "等級 30 以上，每帳號每天遊玩 1 小時；08:00 重置，共 28 次簽到。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 8,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "第 1、4、8、11、15、18、22、25 天各 1 張"
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 8,
+          "unit": "張",
+          "condition": "第 2、5、9、12、16、19、23、26 天"
+        },
+        {
+          "name": "其他簽到道具",
+          "condition": "依當日獎勵表",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-8",
       "title": "新手冒險家成長助力活動",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "12/10 08:00 後建立的新帳號；達指定等級領取。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（15 分鐘）",
+          "quantity": 6,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 15,
+          "condition": "Lv.10、30、50 各 2 張"
+        },
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 6,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "Lv.70、120 各 3 張"
+        },
+        {
+          "name": "其他成長獎勵：寵物、裝備、擴充、服裝及消耗品",
+          "condition": "依等級",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-9",
       "title": "回歸冒險家成長助力活動",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "11/12 08:00 後未登入、等級 30 以上的回歸帳號；簽到 14 天。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 2,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "第 1、8 天各 1 張"
+        },
+        {
+          "name": "其他回歸獎勵：掉落券、瞬移、護身符、樂園入場券等",
+          "condition": "依簽到天數",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-10",
       "title": "世界整合星火燃燒",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "每帳號一次；符合資格且未達 120 級的非皇家騎士團角色，包含夜光。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（15 分鐘）",
+          "quantity": 6,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 15,
+          "condition": "Lv.30、70、100 各 2 張"
+        },
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 4,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "Lv.120、150 各 2 張"
+        },
+        {
+          "name": "其他成長獎勵：30 日寵物、卷軸、裝備、服裝、技能書、消耗品",
+          "condition": "依等級",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-11",
       "title": "HotTime就和楓星一起～",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "每週日 22:00（UTC+8）登入、等級 30 以上，每帳號透過郵件領取；郵件有效 14 日。常駐經驗加成不等於加倍券。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 18,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "12/20、12/27、1/3、1/10、1/17、1/24 各 3 張",
+          "monthAmounts": {
+            "2026-12": 6,
+            "2027-01": 12
+          }
+        },
+        {
+          "name": "掉落率 30% 券",
+          "quantity": 3,
+          "unit": "張",
+          "condition": "每個符合資格的週日"
+        },
+        {
+          "name": "成長藥水",
+          "quantity": 1,
+          "unit": "個",
+          "condition": "每個符合資格的週日"
+        },
+        {
+          "name": "箱子",
+          "quantity": 1,
+          "unit": "至 3 個",
+          "condition": "依週日獎勵"
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-12",
       "title": "必魯的特別裝備交換所",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "no_coupon_listed",
+      "rewardNote": "裝備交換與成長道具，已讀公告表未列經驗加倍券。",
+      "endTime": "08:00",
+      "rewards": []
     },
     {
       "id": "patch-2026-12-17-13",
       "title": "夜光成長助力活動",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "每帳號依最高等級夜光領取。",
+      "endTime": "08:00",
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（15 分鐘）",
+          "quantity": 6,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 15,
+          "condition": "Lv.30、70、100 各 2 張"
+        },
+        {
+          "name": "經驗值 2 倍券（30 分鐘）",
+          "quantity": 4,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 30,
+          "condition": "Lv.120、150 各 2 張"
+        },
+        {
+          "name": "其他成長獎勵：寵物、椅子、服裝、擴充、掉落券及消耗品",
+          "condition": "依等級",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-14",
       "title": "公會本部的歡迎計畫",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "no_coupon_listed",
+      "rewardNote": "公會相關費用優惠；已讀公告表未列經驗加倍券。",
+      "endTime": "08:00",
+      "rewards": []
     },
     {
       "id": "patch-2026-12-17-15",
       "title": "歲末年初秘密HotTime",
-      "kind": "announced_event",
+      "kind": "detailed_event",
       "announced": "2026-12-17",
-      "start": null,
-      "end": null,
-      "url": "https://maplestar.io/zh-tw/news/updates/6d7f73cd-5184-43e2-bbcb-80ebf25e652b",
-      "rewardStatus": "unknown",
-      "rewardNote": "12/17 官方更新確認開始；個別活動日期、獎勵與領取上限尚未核實。"
+      "start": "2026-12-24",
+      "end": "2027-01-03",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "等級 30 以上，每帳號每個期間限一次。兩個期間分別為 12/24–26、1/1–3。",
+      "endTime": null,
+      "rewards": [
+        {
+          "name": "經驗值 2 倍券（15 分鐘）",
+          "quantity": 4,
+          "unit": "張",
+          "coupon": true,
+          "multiplier": 2,
+          "duration": 15,
+          "condition": "每期間 2 張",
+          "monthAmounts": {
+            "2026-12": 2,
+            "2027-01": 2
+          }
+        },
+        {
+          "name": "蛋糕",
+          "quantity": 300,
+          "unit": "個",
+          "condition": "每期間"
+        },
+        {
+          "name": "聖誕／新年限定道具",
+          "condition": "依期間",
+          "summary": true
+        }
+      ]
     },
     {
       "id": "maintenance-2026-12-17",
@@ -263,22 +642,27 @@
       "announced": "2026-12-14",
       "start": "2026-12-17",
       "end": "2026-12-17",
-      "url": "https://ww.tw.maplestar.io/zh-tw/news/notices/0f199c9c-00fe-4e47-ab8e-8f95799e7e64",
-      "rewardStatus": "documented_partial",
-      "rewardNote": "官方公告列明獎勵；經驗券時間與領取期限未公布。",
+      "url": "https://maplestar.io/zh-tw/update-1217",
+      "rewardStatus": "documented",
+      "rewardNote": "12/17 更新專頁列明 30 分鐘經驗券與掉落券；領取期限未確認。",
       "rewards": [
         {
-          "name": "經驗值 2 倍券",
+          "name": "經驗值 2 倍券（30 分鐘）",
           "quantity": 3,
+          "unit": "張",
           "coupon": true,
           "multiplier": 2,
-          "duration": null,
-          "unit": "張"
+          "duration": 30,
+          "condition": "維護補償公告",
+          "monthAmounts": {
+            "2026-12": 3
+          }
         },
         {
           "name": "掉落率 30% 券",
           "quantity": 3,
-          "unit": "張"
+          "unit": "張",
+          "condition": ""
         }
       ]
     },
@@ -316,7 +700,7 @@
       "start": "2026-12-18",
       "end": "2026-12-18",
       "url": "https://www.tw.maplestar.io/zh-tw/news/notices/ddcbe2e9-c4d5-4447-9fc7-9fb1fa59e4ec",
-      "rewardStatus": "documented_partial",
+      "rewardStatus": "no_coupon_listed",
       "rewardNote": "近 30 天登入者；已領取者不重發。下次維護發放，未公布經驗券。",
       "rewards": [
         {
@@ -326,5 +710,7 @@
         }
       ]
     }
-  ]
+  ],
+  "reward_source": "https://maplestar.io/zh-tw/update-1217",
+  "reward_verified_at": "2026-12-27"
 }

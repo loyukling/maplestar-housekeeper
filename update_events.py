@@ -45,7 +45,25 @@ def merge(old,found,today):
         if e.get('kind','official_event')=='official_event':e['listed']=False
     for e in found:
         key=e['id'];records[key]={**records.get(key,{}),**e}
-    return {'status':'verified','updated_at':today,'source':BASE,'events':list(records.values())}
+    return {**old,'status':'verified','updated_at':today,'source':BASE,'events':list(records.values())}
+class UpdateLinks(HTMLParser):
+    def __init__(self):
+        super().__init__();self.links=[]
+    def handle_starttag(self,tag,attrs):
+        if tag!='a':return
+        href=dict(attrs).get('href','')
+        u=urlsplit(urljoin('https://maplestar.io/zh-tw',href))
+        if u.scheme=='https' and u.hostname in {'maplestar.io','www.maplestar.io','www.tw.maplestar.io','tw.maplestar.io'} and re.fullmatch(r'/zh-tw/update-\d{4}/?',u.path):
+            self.links.append('https://maplestar.io'+u.path.rstrip('/'))
+def check_update_source(result):
+    try:
+        req=Request('https://maplestar.io/zh-tw',headers={'User-Agent':'MapleStarHousekeeper/1.0 (public event listing; daily)'})
+        with urlopen(req,timeout=30) as response:
+            html=response.read(3_000_000).decode('utf-8')
+        parser=UpdateLinks();parser.feed(html)
+        result['reward_source_check']='needs_review' if any(x!=result.get('reward_source') for x in parser.links) else 'same_link' if parser.links else 'not_detected'
+    except Exception:
+        result['reward_source_check']='unavailable'
 def main():
     old=json.loads(FILE.read_text())
     req=Request(BASE,headers={'User-Agent':'MapleStarHousekeeper/1.0 (public event listing; daily)'})
@@ -54,6 +72,7 @@ def main():
         html=response.read(2_000_000).decode('utf-8')
     today=datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
     result=merge(old,parse_listing(html),today)
+    check_update_source(result)
     FILE.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print('Updated official listing; preserved verified reward records.')
 if __name__=='__main__':main()
