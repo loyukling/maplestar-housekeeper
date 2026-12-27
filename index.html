@@ -31,10 +31,10 @@ main{width:100%;max-width:none;margin:0 auto;padding:clamp(12px,2vw,28px)}
 @media(min-width:760px){
  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
  main>*{min-width:0;grid-column:1/-1;margin:0}
- main>header{grid-column:1;grid-row:1;align-self:start;display:block;background:#fff0cb}
+ main>header{grid-column:1/-1;grid-row:1;align-self:start;display:block;background:#fff0cb}
  main>header>img{width:100%;height:auto;display:block}
- main>#virtual-pet{grid-column:2;grid-row:1/span 2;margin:0;align-self:stretch}
- main>#quest-panel{grid-column:1;grid-row:2;align-self:stretch;margin:0}
+ main>#virtual-pet{grid-column:1;grid-row:2;margin:0;align-self:start}
+ main>#quest-panel{grid-column:2;grid-row:2;align-self:start;margin:0}
  #coupon-types{grid-template-columns:repeat(4,minmax(0,1fr))}
  #coupon-events{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
  #events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
