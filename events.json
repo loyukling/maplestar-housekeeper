@@ -174,10 +174,12 @@
           "condition": ""
         },
         {
-          "name": "掉落率 30% 券",
+          "name": "掉落率 30% 券（30 分鐘）",
           "quantity": 1,
           "unit": "張",
-          "condition": ""
+          "condition": "找齊 14 隻麋鹿",
+          "rewardKind": "drop30",
+          "duration": 30
         }
       ]
     },
@@ -241,12 +243,6 @@
           "condition": "每週最多 2 張；六週估算"
         },
         {
-          "name": "掉落率 30% 券",
-          "quantity": 2,
-          "unit": "張",
-          "condition": "每週"
-        },
-        {
           "name": "瞬移道具",
           "quantity": 2,
           "unit": "個",
@@ -269,6 +265,15 @@
           "quantity": 1,
           "unit": "個",
           "condition": "每週"
+        },
+        {
+          "name": "掉落率 30% 券（30 分鐘）",
+          "quantity": 2,
+          "unit": "張",
+          "condition": "每帳號每週上限 2 張，每張 10 個聖誕禮物",
+          "rewardKind": "drop30",
+          "duration": 30,
+          "frequency": "weekly"
         }
       ]
     },
@@ -312,10 +317,11 @@
           "condition": "600 個襪子"
         },
         {
-          "name": "成長藥水",
+          "name": "暴風成長秘藥",
           "quantity": 1,
           "unit": "個",
-          "condition": "全服 100%"
+          "condition": "全服達成 100%（12/31 08:00 前）",
+          "rewardKind": "growth"
         }
       ]
     },
@@ -341,15 +347,17 @@
           "condition": "第 2、9 天各 1 張"
         },
         {
-          "name": "掉落率 30% 券",
-          "quantity": 2,
-          "unit": "張",
-          "condition": "第 3、10 天"
-        },
-        {
           "name": "其他獎勵：樂園入場券、擴充、服裝、道具",
           "condition": "依簽到天數",
           "summary": true
+        },
+        {
+          "name": "掉落率 30% 券（30 分鐘）",
+          "quantity": 2,
+          "unit": "張",
+          "condition": "第 3、10 天各 1 張",
+          "rewardKind": "drop30",
+          "duration": 30
         }
       ]
     },
@@ -375,15 +383,17 @@
           "condition": "第 1、4、8、11、15、18、22、25 天各 1 張"
         },
         {
-          "name": "掉落率 30% 券",
-          "quantity": 8,
-          "unit": "張",
-          "condition": "第 2、5、9、12、16、19、23、26 天"
-        },
-        {
           "name": "其他簽到道具",
           "condition": "依當日獎勵表",
           "summary": true
+        },
+        {
+          "name": "掉落率 30% 券（30 分鐘）",
+          "quantity": 8,
+          "unit": "張",
+          "condition": "第 2、5、9、12、16、19、23、26 天各 1 張",
+          "rewardKind": "drop30",
+          "duration": 30
         }
       ]
     },
@@ -446,9 +456,17 @@
           "condition": "第 1、8 天各 1 張"
         },
         {
-          "name": "其他回歸獎勵：掉落券、瞬移、護身符、樂園入場券等",
+          "name": "其他回歸獎勵：瞬移、護身符、樂園入場券等",
           "condition": "依簽到天數",
           "summary": true
+        },
+        {
+          "name": "掉落率 30% 券（30 分鐘）",
+          "quantity": 2,
+          "unit": "張",
+          "condition": "第 2、9 天各 1 張；限符合回歸資格帳號",
+          "rewardKind": "drop30",
+          "duration": 30
         }
       ]
     },
@@ -515,22 +533,33 @@
           }
         },
         {
-          "name": "掉落率 30% 券",
-          "quantity": 3,
-          "unit": "張",
-          "condition": "每個符合資格的週日"
-        },
-        {
-          "name": "成長藥水",
-          "quantity": 1,
-          "unit": "個",
-          "condition": "每個符合資格的週日"
-        },
-        {
           "name": "箱子",
           "quantity": 1,
           "unit": "至 3 個",
           "condition": "依週日獎勵"
+        },
+        {
+          "name": "掉落率 30% 券（30 分鐘）",
+          "quantity": 18,
+          "unit": "張",
+          "condition": "六個週日各 3 張；22:00 登入、Lv.30 以上",
+          "rewardKind": "drop30",
+          "duration": 30,
+          "monthAmounts": {
+            "2026-12": 6,
+            "2027-01": 12
+          }
+        },
+        {
+          "name": "暴風成長秘藥",
+          "quantity": 6,
+          "unit": "個",
+          "condition": "六個週日各 1 個；22:00 登入、Lv.30 以上",
+          "rewardKind": "growth",
+          "monthAmounts": {
+            "2026-12": 2,
+            "2027-01": 4
+          }
         }
       ]
     },
@@ -545,7 +574,15 @@
       "rewardStatus": "no_coupon_listed",
       "rewardNote": "裝備交換與成長道具，已讀公告表未列經驗加倍券。",
       "endTime": "08:00",
-      "rewards": []
+      "rewards": [
+        {
+          "name": "暴風成長秘藥",
+          "quantity": 3,
+          "unit": "個",
+          "condition": "3 種各兌換 1 個；夢幻硬幣 200、400、500 個，每帳號限一次",
+          "rewardKind": "growth"
+        }
+      ]
     },
     {
       "id": "patch-2026-12-17-13",
@@ -578,9 +615,17 @@
           "condition": "Lv.120、150 各 2 張"
         },
         {
-          "name": "其他成長獎勵：寵物、椅子、服裝、擴充、掉落券及消耗品",
+          "name": "其他成長獎勵：寵物、椅子、服裝、擴充及消耗品",
           "condition": "依等級",
           "summary": true
+        },
+        {
+          "name": "掉落率 30% 券（30 分鐘）",
+          "quantity": 4,
+          "unit": "張",
+          "condition": "夜光 Lv.120、150 各 2 張",
+          "rewardKind": "drop30",
+          "duration": 30
         }
       ]
     },
@@ -659,10 +704,15 @@
           }
         },
         {
-          "name": "掉落率 30% 券",
+          "name": "掉落率 30% 券（30 分鐘）",
           "quantity": 3,
           "unit": "張",
-          "condition": ""
+          "condition": "12/17 維護獎勵",
+          "rewardKind": "drop30",
+          "duration": 30,
+          "monthAmounts": {
+            "2026-12": 3
+          }
         }
       ]
     },
@@ -688,7 +738,12 @@
         {
           "name": "掉落率 30% 券",
           "quantity": 1,
-          "unit": "張"
+          "unit": "張",
+          "condition": "維護延長公告，時長未公布",
+          "rewardKind": "drop30",
+          "monthAmounts": {
+            "2026-12": 1
+          }
         }
       ]
     },
