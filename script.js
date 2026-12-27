@@ -38,7 +38,7 @@ setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{
 const dailyBase=['陪伴黃貓貓','完成每日活動任務','領取活動獎勵','記得喝水'];
 const weeklyQuests=['攻略周王','領取周王獎勵','記得分寶','完成一條龍'];
 const affectionGroups=[
- ['給黃貓貓一個抱抱','給黃貓貓一句情話','給黃貓貓一個摸摸','給黃貓貓一個甜甜的笑容'],
+ ['給黃貓貓一個抱抱','給黃貓貓一個摸摸','給黃貓貓一個甜甜的笑容'],
  ['給黃貓貓一個親親','給黃貓貓一個晚安吻','給黃貓貓一個愛心','給黃貓貓一句我愛你']
 ];
 // A date-seeded choice is stable on reload and cannot repeat on consecutive days.
