@@ -12,6 +12,30 @@ function validPet(raw,now){
  return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp:Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0,startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt};
 }
 function advancePet(raw,now){const p=validPet(raw,now),hours=Math.min(12,Math.max(0,(now-p.updatedAt)/HOUR)); const decay=(v,r)=>Math.max(Math.min(v,30),v-hours*r);return {...p,hp:decay(p.hp,2),mp:decay(p.mp,1.5),happy:decay(p.happy,1.25),hygiene:decay(p.hygiene,1.2),updatedAt:now};}
+// Growth is permanent and derived from the existing +5 XP per effective care action.
+const GROWTH_STAGES=Object.freeze([
+ {min:0,name:'幼幼貓',key:'kitten',icon:'♡'},
+ {min:20,name:'好奇小貓',key:'curious',icon:'✿'},
+ {min:60,name:'勇敢冒險貓',key:'adventurer',icon:'🍁'},
+ {min:120,name:'守護貓',key:'guardian',icon:'✦'},
+ {min:240,name:'星光伴侶',key:'starlight',icon:'★'}
+]);
+const careCount=p=>Math.floor(p.xp/5);
+function growthOf(p){
+ const count=careCount(p);let index=0;
+ while(index+1<GROWTH_STAGES.length&&count>=GROWTH_STAGES[index+1].min)index++;
+ const stage=GROWTH_STAGES[index],next=GROWTH_STAGES[index+1]||null;
+ return {count,stage,next,index,progress:next?count-stage.min:1,max:next?next.min-stage.min:1};
+}
+function renderGrowth(p){
+ const g=growthOf(p),label=$('pet-growth-label');
+ if(!label)return; // Safe during deployment of the new HTML.
+ label.textContent=g.stage.icon+' '+g.stage.name;
+ $('pet-growth-count').textContent='累計照顧 '+g.count.toLocaleString('zh-TW')+' 次';
+ $('pet-growth-progress').max=g.max;$('pet-growth-progress').value=g.progress;
+ $('pet-growth-next').textContent=g.next?'再照顧 '+(g.next.min-g.count)+' 次，解鎖 '+g.next.name:'已解鎖全部成長階段 ♡';
+ $('pet-stage').dataset.growth=g.stage.key;
+}
 function petAction(raw,action,now){const p=advancePet(raw,now);let message='',effect='',applied=true;
  switch(action){
  case 'feed':if(p.hp>=99.5){message='肚子飽飽的，謝謝羅貓貓！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);message='喵嗚！吃飽飽了，謝謝你！';effect='🐟';break;
@@ -20,7 +44,7 @@ function petAction(raw,action,now){const p=advancePet(raw,now);let message='',ef
  case 'clean':applied=p.hygiene<99.5;p.hygiene=clamp(p.hygiene+24);message=applied?'泡泡浴好舒服，香香的黃貓貓！':'已經香香又乾淨啦！';effect='🫧';break;
  case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'睡個小覺，精力恢復啦！':'睡飽了，現在精神滿滿！';effect='💤';break;
  default:applied=false;message='今天也一起冒險吧！♡';
- }if(applied){const level=Math.floor(p.xp/100);p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';}return {state:p,message,effect,applied};
+ }if(applied){const level=Math.floor(p.xp/100),beforeGrowth=growthOf(p).index;p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';const growth=growthOf(p);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}}return {state:p,message,effect,applied};
 }
 const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
@@ -28,7 +52,7 @@ let petState=initialPet(Date.now()),petStorage=true,petAnimation;
 function readPet(){try{const raw=localStorage.getItem(PET_KEY);return raw?validPet(JSON.parse(raw),Date.now()):null;}catch{petStorage=false;return null;}}
 function savePet(){try{localStorage.setItem(PET_KEY,JSON.stringify(petState));petStorage=true;}catch{petStorage=false;} $('pet-save-note').textContent=petStorage?'照顧狀態儲存在此裝置 · 不影響遊戲內數值':'此瀏覽器無法儲存，狀態僅保留於此頁。';}
 function moodOf(p){return p.hp<45?'肚子餓了':p.mp<30?'有點累':p.hygiene<45?'想洗澡':p.happy<45?'想要摸摸':p.happy>=85?'超開心':'心情不錯';}
-function renderPet(){for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=petState.mp<15||petState.hp<20;$('pet-play').title=$('pet-play').disabled?'先餵食或休息，恢復體力後再玩':'玩耍消耗 15 MP、5 HP、5 清潔度，增加 18 心情';$('pet-stage').dataset.mood=petState.mp<30?'tired':petState.happy>=85?'happy':'normal';}
+function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=petState.mp<15||petState.hp<20;$('pet-play').title=$('pet-play').disabled?'先餵食或休息，恢復體力後再玩':'玩耍消耗 15 MP、5 HP、5 清潔度，增加 18 心情';$('pet-stage').dataset.mood=petState.mp<30?'tired':petState.happy>=85?'happy':'normal';}
 function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();}
 function interactPet(action){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
 petState=advancePet(readPet()||petState,Date.now());renderPet();savePet();
