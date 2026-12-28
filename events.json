@@ -1,6 +1,6 @@
 {
   "status": "verified",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "source": "https://www.tw.maplestar.io/zh-tw/news/events",
   "events": [
     {
@@ -767,5 +767,6 @@
     }
   ],
   "reward_source": "https://maplestar.io/zh-tw/update-1217",
-  "reward_verified_at": "2026-12-27"
+  "reward_verified_at": "2026-12-27",
+  "reward_source_check": "same_link"
 }
