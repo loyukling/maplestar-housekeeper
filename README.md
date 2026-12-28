@@ -17,6 +17,7 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 - 黃貓貓 responds to feeding, play, bathing, resting and petting.
 - Four care indicators: fullness (HP), energy (MP), happiness and hygiene.
 - Experience, levels and companionship days are stored locally in the browser.
+- Permanent growth stages unlock at 0, 20, 60, 120 and 240 effective care actions. Existing XP is carried forward (5 XP per effective action), and each stage changes the cat's bow colour. Growth never regresses with inactivity.
 - Care values are for the virtual companion only, not live game character statistics.
 
 ### 🗡️ Adventure quests
