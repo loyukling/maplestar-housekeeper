@@ -67,19 +67,45 @@ function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=grow
 const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
 let petState=initialPet(Date.now()),petStorage=true,petAnimation;
-let lastPetInteractionAt=Date.now(),idleAffectionIndex=0;
+let lastPetInteractionAt=Date.now(),lastActivityAt=Date.now(),idleAffectionIndex=0;
 const idleAffectionLines=['羅貓貓～可以先放下手邊的事，摸摸我嘛？我想被你寵一下♡','我沒有在偷看你喔……只是想一直待在羅貓貓旁邊嘛。','摸摸頭、摸摸臉，再抱抱！今天的撒嬌份額還沒用完呢♡','羅貓貓去哪裡，我就想跟到哪裡～讓我靠一下嘛！','呼嚕呼嚕……如果你現在有空，可以摸摸黃貓貓嗎？♡'];
+const IDLE_AUTONOMY_MS=30*60*1000;
+let autonomousState='home';
+function setAutonomousState(state){
+ autonomousState=state;
+ const stage=$('pet-stage');
+ if(!stage)return;
+ if(state==='home'){
+  delete stage.dataset.autonomous;
+  return;
+ }
+ stage.dataset.autonomous=state;
+ if(state==='sleeping')$('dialogue').textContent='呼嚕……羅貓貓還在忙嗎？黃貓貓先窩在小屋裡睡一下，醒來再來找你……💤';
+ if(state==='playing')$('dialogue').textContent='喵！黃貓貓趁著空檔跑去森林探險啦！等一下就回來找羅貓貓～🐾';
+}
+function checkIdleAutonomy(){
+ if(autonomousState!=='home'||document.hidden||Date.now()-lastActivityAt<IDLE_AUTONOMY_MS)return;
+ setAutonomousState(Math.random()<0.5?'sleeping':'playing');
+}
+function markPageActivity(){
+ const now=Date.now();
+ if(autonomousState!=='home'){
+  setAutonomousState('home');
+  $('dialogue').textContent='咦！羅貓貓回來了！黃貓貓也回家了～快給我摸摸和抱抱嘛♡';
+ }
+ lastActivityAt=now;
+ lastPetInteractionAt=now;
+}
 function readPet(){try{const raw=localStorage.getItem(PET_KEY);return raw?validPet(JSON.parse(raw),Date.now()):null;}catch{petStorage=false;return null;}}
 function savePet(){try{localStorage.setItem(PET_KEY,JSON.stringify(petState));petStorage=true;}catch{petStorage=false;} $('pet-save-note').textContent=petStorage?'照顧狀態儲存在此裝置 · 不影響遊戲內數值':'此瀏覽器無法儲存，狀態僅保留於此頁。';}
 function moodOf(p){return p.hp<45?'肚子餓了':p.mp<30?'有點累':p.hygiene<45?'想洗澡':p.happy<45?'想要摸摸':p.happy>=85?'超開心':'心情不錯';}
 function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=petState.mp<15||petState.hp<20;$('pet-play').title=$('pet-play').disabled?'先餵食或休息，恢復體力後再玩':'玩耍消耗 15 MP、5 HP、5 清潔度，增加 18 心情';$('pet-stage').dataset.mood=petState.mp<30?'tired':petState.happy>=85?'happy':'normal';}
 function checkTeaTimeReminder(){const now=Date.now();if(now-petState.lastFedAt<48*HOUR||petState.teaReminderShownFor===petState.lastFedAt)return;petState.teaReminderShownFor=petState.lastFedAt;lastPetInteractionAt=now;$('dialogue').textContent='羅貓貓……你已經好久沒有餵我了耶！黃貓貓肚肚空空，想跟你一起去喝茶姬嘛！帶我去嘛，好不好？♡';savePet();}
 function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();checkTeaTimeReminder();}
-function interactPet(action){lastPetInteractionAt=Date.now();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
+function interactPet(action){markPageActivity();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
 petState=advancePet(readPet()||petState,Date.now());renderPet();savePet();checkTeaTimeReminder();
 for(const action of ['feed','play','pat','clean','rest','hug'])$('pet-'+action).addEventListener('click',()=>interactPet(action));
-setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPet();});
-setInterval(()=>{if(document.hidden||Date.now()-lastPetInteractionAt<45000)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},45000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}});
+setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPet();markPageActivity();}});\n['pointerdown','keydown','touchstart','scroll'].forEach(type=>document.addEventListener(type,markPageActivity,{passive:true,capture:true}));window.addEventListener('focus',markPageActivity);\nsetInterval(checkIdleAutonomy,15000);\nsetInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastPetInteractionAt<45000)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},45000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}});
 // Independent daily and weekly task state, using the existing Asia/Taipei calendar.
 const dailyBase=['陪伴黃貓貓','完成每日活動任務','領取活動獎勵','記得喝水'];
 const weeklyQuests=['攻略周王','領取周王獎勵','記得分寶','完成一條龍'];
