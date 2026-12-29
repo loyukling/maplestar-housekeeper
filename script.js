@@ -9,7 +9,8 @@ const initialPet=now=>({hp:80,mp:80,happy:85,hygiene:90,xp:0,careCount:0,started
 function validPet(raw,now){
  if(!raw||!['hp','mp','happy','updatedAt'].every(k=>Number.isFinite(raw[k])))return initialPet(now);
  const updatedAt=Math.min(now,Math.max(0,raw.updatedAt));
- const xp=Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0;\n return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp,careCount:Number.isSafeInteger(raw.careCount)&&raw.careCount>=0?Math.min(raw.careCount,100000000):Math.floor(xp/5),startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt,lastFedAt:Number.isFinite(raw.lastFedAt)?Math.min(now,Math.max(0,raw.lastFedAt)):now,teaReminderShownFor:Number.isFinite(raw.teaReminderShownFor)?raw.teaReminderShownFor:0};
+ const xp=Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0;
+ return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp,careCount:Number.isSafeInteger(raw.careCount)&&raw.careCount>=0?Math.min(raw.careCount,100000000):Math.floor(xp/5),startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt,lastFedAt:Number.isFinite(raw.lastFedAt)?Math.min(now,Math.max(0,raw.lastFedAt)):now,teaReminderShownFor:Number.isFinite(raw.teaReminderShownFor)?raw.teaReminderShownFor:0};
 }
 function advancePet(raw,now){const p=validPet(raw,now),hours=Math.min(12,Math.max(0,(now-p.updatedAt)/HOUR)); const decay=(v,r)=>Math.max(Math.min(v,30),v-hours*r);return {...p,hp:decay(p.hp,2),mp:decay(p.mp,1.5),happy:decay(p.happy,1.25),hygiene:decay(p.hygiene,1.2),updatedAt:now};}
 // Growth is permanent and derived from every care interaction; XP remains a separate effective-action reward.
