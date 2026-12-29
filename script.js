@@ -78,6 +78,28 @@ function saveCompanionMemory(action){const now=Date.now();companionMemory.lastIn
 function renderCompanionMemory(){const node=$('companion-memory');if(!node)return;const entries=Object.entries(companionMemory.actionCounts);const favourite=entries.sort((a,b)=>b[1]-a[1])[0];const days=togetherDays(companionMemory.firstMetAt,Date.now()),first=new Date(companionMemory.firstMetAt),now=new Date();const anniversary=first.getMonth()===now.getMonth()&&first.getDate()===now.getDate()&&now.getFullYear()>first.getFullYear();const recent=companionMemory.scrapbook.slice(-3).map(x=>x.label).join('、');node.textContent='我們一起生活第 '+days+' 天'+(anniversary?' · 今天是相遇紀念日 ♡':'')+(favourite?' · 最常一起：'+({feed:'吃點心',play:'玩小球',pat:'摸摸頭',clean:'洗香香',rest:'休息',hug:'抱抱',belly:'摸肚肚'}[favourite[0]]||'相處'):' · 正在累積第一段回憶')+(recent?' · 小小回憶：'+recent:'');}
 const IDLE_DIALOGUE_INTERVAL=240000;
 let autonomousState='home';
+function ambientContext(){
+ const stage=$('pet-stage'),hour=Number(new Intl.DateTimeFormat('en',{timeZone:zone,hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+ return {hour,night:hour<6||hour>=20,afternoon:hour>=13&&hour<17,weather:stage?.dataset.weatherNow||stage?.dataset.weather||'cloudy',season:stage?.dataset.season||'spring'};
+}
+function chooseAutonomousState(longIdle=false){
+ const c=ambientContext(),roll=Math.random();
+ if(c.night){
+  if(roll<(longIdle?.78:.58))return 'sleeping';
+  return roll<.88?'stargazing':'tea_time';
+ }
+ if(['drizzle','rain','storm'].includes(c.weather)){
+  if(roll<(longIdle?.62:.48))return 'watching_rain';
+  return roll<.82?'tea_time':'exploring';
+ }
+ if(c.weather==='sunny'){
+  if(roll<(longIdle?.48:.35))return 'exploring';
+  return roll<.76?'sunbathing':c.afternoon?'tea_time':'playing';
+ }
+ if(c.afternoon&&roll<.35)return 'tea_time';
+ if(c.season==='autumn'&&roll<.58)return 'exploring';
+ return roll<(longIdle?.58:.42)?'exploring':'relaxing';
+}
 function setAutonomousState(state){
  autonomousState=state;
  const stage=$('pet-stage');
@@ -87,18 +109,14 @@ function setAutonomousState(state){
   return;
  }
  stage.dataset.autonomous=state;
- const ambientStories={sleeping:'在小屋睡了一場好夢',exploring:'森林探險：帶回一片漂亮葉子',playing:'自己追逐小球',relaxing:'在窗邊曬太陽',affectionate:'靠過來蹭蹭手手'};
+ const ambientStories={sleeping:'在小屋睡了一場好夢',exploring:'森林探險：帶回一片漂亮葉子',playing:'自己追逐小球',relaxing:'在窗邊休息',affectionate:'靠過來蹭蹭手手',watching_rain:'坐在窗邊聽雨聲',sunbathing:'在暖暖的陽光下伸懶腰',tea_time:'為自己泡了一杯暖茶',stargazing:'在夜色裡看星星'};
  if(ambientStories[state]){companionMemory.scrapbook.push({at:Date.now(),label:ambientStories[state]});companionMemory.scrapbook=companionMemory.scrapbook.slice(-8);try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderCompanionMemory();}
- if(state==='sleeping')$('dialogue').textContent='黃貓貓在軟軟的墊子上睡著了。這裡很安心，做個好夢吧……💤';
- if(state==='exploring')$('dialogue').textContent='黃貓貓去森林散步，發現一片漂亮的葉子，正慢慢帶回小屋。🐾';
- if(state==='playing')$('dialogue').textContent='黃貓貓正在追逐自己的小球，玩得不亦樂乎！🧶';
- if(state==='relaxing')$('dialogue').textContent='黃貓貓在窗邊曬太陽，尾巴輕輕晃動。';
- if(state==='noticing_max')$('dialogue').textContent='聽到熟悉的腳步聲，黃貓貓抬起頭，眼睛亮了起來。♡';
- if(state==='affectionate')$('dialogue').textContent='黃貓貓走到你旁邊坐下，輕輕蹭了蹭你的手。♡';
+ const dialogue={sleeping:'黃貓貓打了個小呵欠，蜷進軟軟的墊子裡。呼吸慢慢變得平穩，做個好夢吧……💤',exploring:'黃貓貓沿著森林小徑散步。今天的天氣讓森林看起來有點不一樣，牠想帶片小葉子回家。🐾',playing:'黃貓貓正在追逐自己的小球，玩得不亦樂乎！🧶',relaxing:'黃貓貓在窗邊伸了個懶腰，尾巴輕輕晃動。',noticing_max:'聽到熟悉的腳步聲，黃貓貓抬起頭，眼睛亮了起來。♡',affectionate:'黃貓貓走到你旁邊坐下，輕輕蹭了蹭你的手。♡',watching_rain:'雨滴沿著窗戶慢慢滑下來。黃貓貓捧著臉，安靜地聽了一會兒雨聲。☔',sunbathing:'陽光剛好落在窗邊。黃貓貓瞇起眼睛，舒服地曬著暖暖的太陽。☀️',tea_time:'黃貓貓替自己泡了一杯熱茶，捧著小茶杯享受午後的安靜時光。🍵',stargazing:'夜空亮起一顆又一顆星星。黃貓貓抬頭看了好久，悄悄許下一個願望。🌙'};
+ if(dialogue[state])$('dialogue').textContent=dialogue[state];
 }
 function checkIdleAutonomy(){
  if(autonomousState!=='home'||document.hidden||Date.now()-lastActivityAt<IDLE_AUTONOMY_MS)return;
- setAutonomousState(Math.random()<0.5?'sleeping':'exploring');
+ setAutonomousState(chooseAutonomousState(true));
 }
 function markPageActivity(){
  const now=Date.now();
@@ -188,7 +206,7 @@ for(const action of ['feed','play','pat','clean','rest','hug','belly'])$('pet-'+
 setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPet();markPageActivity();}});
 ['pointerdown','keydown','touchstart','scroll'].forEach(type=>document.addEventListener(type,markPageActivity,{passive:true,capture:true}));window.addEventListener('focus',markPageActivity);
 setInterval(checkIdleAutonomy,15000);
-setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastActivityAt<120000)return;const state=['relaxing','playing','exploring','affectionate'][Math.floor(Math.random()*4)];setAutonomousState(state);setTimeout(()=>{if(autonomousState===state)setAutonomousState('home');},45000);},120000);
+setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastActivityAt<120000)return;const state=chooseAutonomousState(false);setAutonomousState(state);setTimeout(()=>{if(autonomousState===state)setAutonomousState('home');},45000);},120000);
 setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastPetInteractionAt<IDLE_DIALOGUE_INTERVAL)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},15000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}if(e.key===MEMORY_KEY){companionMemory=readCompanionMemory();renderCompanionMemory();}});
 // Independent daily and weekly task state, using the existing Asia/Taipei calendar.
 const dailyBase=['完成每日活動任務','領取活動獎勵','記得喝水'];
