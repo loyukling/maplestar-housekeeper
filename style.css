@@ -71,7 +71,7 @@
 .companion-memory small{font-size:11px;line-height:1.55;color:#826d52}
 .pet-stage[data-autonomous="exploring"] .pet-character{opacity:0;transform:translateY(15px) scale(.75);transition:opacity .5s,transform .5s}
 .pet-stage[data-autonomous="exploring"] .pet-pat{opacity:.25}
-.pet-stage[data-autonomous="exploring"]::after{content:"🐾 黃貓貓去森林散步了！\\A 帶著一片漂亮的葉子回家 ♡";white-space:pre-line;position:absolute;z-index:5;left:12%;right:12%;top:42%;padding:14px 10px;border:1px solid #fff9d8;background:#fffdf0df;border-radius:16px;text-align:center;color:#5d684c;font-size:clamp(14px,3.8vw,19px);font-weight:700;line-height:1.8;box-shadow:0 4px 14px #45634a25;pointer-events:none}
+.pet-stage[data-autonomous="exploring"]::after{content:"🐾 黃貓貓去森林散步了！\A 帶著一片漂亮的葉子回家 ♡";white-space:pre-line;position:absolute;z-index:5;left:12%;right:12%;top:42%;padding:14px 10px;border:1px solid #fff9d8;background:#fffdf0df;border-radius:16px;text-align:center;color:#5d684c;font-size:clamp(14px,3.8vw,19px);font-weight:700;line-height:1.8;box-shadow:0 4px 14px #45634a25;pointer-events:none}
 .pet-stage[data-autonomous="exploring"] .pet-touch-hint{opacity:.65}
 .pet-stage[data-action="belly"] .cat-body{animation:cat-breathe .22s ease-in-out 4}
 .pet-stage[data-action="belly"] .cat-eye{height:3px;top:45px;animation:none;border-radius:8px}
@@ -80,3 +80,6 @@
 .pet-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:760px){.pet-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.pet-stage[data-autonomous="exploring"] .pet-character{transition:none}}
+
+.pet-stage[data-autonomous="noticing_max"] .cat-head{transform:translateY(-5px) scale(1.04)}
+.pet-stage[data-autonomous="affectionate"] .pet-character{animation:cat-hop .45s ease-in-out 2}
