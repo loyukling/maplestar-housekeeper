@@ -14,7 +14,9 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 ## Features
 
 ### 🐱 Virtual companion
-- 黃貓貓 responds to feeding, play, bathing, resting and petting.
+- 黃貓貓 has an affectionate, clingy personality: loves撒嬌, staying close to 羅貓貓 and asking for hugs.
+- A dedicated **抱抱** action raises happiness and gives 黃貓貓 a special cuddle animation and affectionate dialogue.
+- Feeding, play, bathing, resting and petting each use warm, affectionate responses.
 - Four care indicators: fullness (HP), energy (MP), happiness and hygiene.
 - Experience, levels and companionship days are stored locally in the browser.
 - Permanent growth stages unlock at 0, 20, 60, 120 and 240 effective care actions. Existing XP is carried forward (5 XP per effective action), and each stage changes the cat's bow colour. Growth never regresses with inactivity.
