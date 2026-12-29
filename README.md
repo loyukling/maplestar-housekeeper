@@ -14,24 +14,27 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 ## Features
 
 ### 🐱 Virtual companion
-- 黃貓貓 has a sweet, affectionate, clingy personality: loves撒嬌, staying close to 羅貓貓, and frequently asking for摸摸 and hugs.
-- After 30 minutes without page activity, 黃貓貓 autonomously chooses to nap in the cottage or go exploring in the forest. Returning to the page or interacting wakes 黃貓貓 / brings it home; the idle state is session-local and does not alter care stats.\n- When the player is idle but before the 30-minute autonomous transition, 黃貓貓 occasionally asks for attention with rotating affectionate dialogue; prompts pause while the player is interacting.
-- Dedicated **摸摸** and **抱抱** interactions have distinct affectionate responses; 抱抱 raises happiness and plays the cuddle animation.
-- Feeding, play, bathing and resting each use warm, clingy responses that reinforce 黃貓貓's attachment to 羅貓貓.
-- If 黃貓貓 has not been fed for **48 hours**, it asks 羅貓貓 to go drink 茶姬 together. The reminder appears once per overdue feeding period and resets after a successful feed. Existing browser saves without a feeding timestamp begin their 48-hour countdown when this version is first loaded.
-- Four care indicators: fullness (HP), energy (MP), happiness and hygiene.
-- Experience, levels and companionship days are stored locally in the browser.
-- Permanent growth stages unlock at 0, 20, 60, 120 and 240 total care interactions. Every feed, play, pat, clean, rest and hug interaction counts, including attempts made when a care meter is already full or an action cannot be completed; XP remains a separate reward and is granted only for effective care actions. Existing saved care history is preserved: older saves initialize the cumulative counter from their recorded XP (5 XP per effective action), while newer saves retain the independent lifetime care counter. Each stage changes the cat's bow colour, and growth never regresses with inactivity. After reaching Starlight Companion at 240 care interactions, an independent, unbounded Bond Level track unlocks at milestones 240, 360, 500, 700, 1,000, 1,200, 1,500, 2,000 and 3,000; from 3,000 onward, each additional 1,000 care interactions grants another Bond Level. Bond progress uses the same lifetime care counter, does not reset it, and remains separate from XP and permanent evolution. The interface shows both permanent evolution completion and current Bond Level progress.
+
+- 黃貓貓 is a companion with an independent, gentle daily rhythm—not a pet that waits for chores. Max can visit or interact whenever convenient; there are no attendance streaks, care deadlines or guilt-based prompts.
+- **Autonomous life:** after 30 minutes without page activity, 黃貓貓 independently chooses to sleep or explore the forest. While the page remains open and quiet, it may also briefly play, relax or explore. Returning activity brings it home with a gentle greeting.
+- **Ambient scenes:** the cottage changes its light by local time (morning, day, evening and night), season (winter, spring, summer and autumn) and a lightweight, randomly selected local weather mood (sunny, cloudy or drizzle). No weather service or external tracking is used.
+- **Natural interactions:** click the cat for a head pat, or choose feeding, free play, bathing, resting, hugs and a slightly bashful belly rub. Play is always available and does not consume care values.
+- **Gentle dialogue:** occasional ambient observations replace repeated requests for attention. The companion does not ask Max to return, express distress about absence or send notifications.
+- **Local companion memory:** the browser remembers the first meeting date, interaction preferences and up to eight recent interaction moments. The interface shows shared days, the most frequent interaction and a short memory recap. This data stays in browser local storage and is not sent to a server.
+- **No-penalty care:** HP, MP, happiness and hygiene do not decay with elapsed or offline time. The 48-hour feeding reminder has been removed. Missing a day, week or longer never causes illness, loss of affection, XP deductions or regression.
+- **Companionship Without Obligation:** No Obligation, No Punishment, Autonomous Life, Gentle Recognition and Emotional Safety are product-level design constraints for future features and code reviews.
+- Four optional care indicators (fullness/HP, energy/MP, happiness and hygiene) remain for continuity with existing saves; they are not deadlines and do not deteriorate while Max is away.
+- Experience, permanent growth stages, Bond Level and companionship days remain browser-local. Existing care history and saved values are preserved.
 - Care values are for the virtual companion only, not live game character statistics.
 
 ### 🗡️ Adventure quests
 | Daily activities | Weekly activities |
 | --- | --- |
-| 陪伴黃貓貓 | 攻略周王 |
+| | 攻略周王 |
 | 完成每日活動任務 | 領取周王獎勵 |
 | 領取活動獎勵 | 記得分寶 |
 | 記得喝水 | 完成一條龍 |
-| Rotating affectionate task for 黃貓貓 | |
+| | |
 
 Daily tasks reset every day at **08:00** and weekly tasks reset on **Thursday at 08:00** (Asia/Taipei, UTC+8). Progress is saved on the current browser/device.
 
@@ -149,6 +152,8 @@ maplestar-housekeeper/
 | Official event catalog and current-event filtering | Implemented |
 | Reviewed six-category reward dashboard | Implemented |
 | Virtual pet and local quest tracking | Implemented |
+| Companion autonomy, ambient scenes and no-penalty care | Implemented |
+| Local companion memory and scrapbook recap | Implemented |
 | Responsive Valentine's Edition interface | Implemented |
 | Automatic parsing of all new reward-table formats and images | In progress |
 
