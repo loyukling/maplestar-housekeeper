@@ -137,10 +137,11 @@ function renderWeather(){
  const stage=$('pet-stage'),node=$('pet-weather'),source=$('pet-weather-source');
  if(!stage)return;
  if(weatherState){
-  const w=weatherForCode(weatherState.code),sameDay=weatherState.date===day();
-  stage.dataset.weather=w.scene;
-  if(node){node.textContent='板橋 · '+w.icon+' '+w.label+(Number.isFinite(weatherState.temperature)?' '+Math.round(weatherState.temperature)+'°C':'');node.title=weatherState.date+' 預報：高 '+Math.round(weatherState.high)+'°C · 低 '+Math.round(weatherState.low)+'°C · 降雨機率 '+Math.round(weatherState.rainChance||0)+'%';}
-  if(source)source.textContent=(sameDay?'今日':'上次更新 '+weatherState.date)+' · 高 '+Math.round(weatherState.high)+'° / 低 '+Math.round(weatherState.low)+'°'+(weatherLastError?' · 天氣更新暫時失敗':'');
+  const w=weatherForCode(weatherState.code),dailyW=weatherForCode(weatherState.dailyCode??weatherState.code),sameDay=weatherState.date===day();
+  stage.dataset.weather=dailyW.scene;
+  stage.dataset.weatherNow=w.scene;
+  if(node){node.textContent='板橋 · '+w.icon+' '+w.label+(Number.isFinite(weatherState.temperature)?' '+Math.round(weatherState.temperature)+'°C':'');node.title='目前 '+w.label+' · 今日預報 '+dailyW.label+' · 高 '+Math.round(weatherState.high)+'°C · 低 '+Math.round(weatherState.low)+'°C · 降雨機率 '+Math.round(weatherState.rainChance||0)+'%';}
+  if(source)source.textContent=(sameDay?'今日預報 '+dailyW.icon+' '+dailyW.label:'上次更新 '+weatherState.date)+' · 高 '+Math.round(weatherState.high)+'° / 低 '+Math.round(weatherState.low)+'°'+(weatherLastError?' · 天氣更新暫時失敗':'');
  }else{
   stage.dataset.weather='loading';
   if(node)node.textContent='板橋 · 正在讀取天氣…';
@@ -157,7 +158,7 @@ async function fetchBanqiaoWeather(force=false){
   const response=await fetch(WEATHER_URL,{cache:'no-store',signal:controller.signal});
   if(!response.ok)throw new Error('Weather API HTTP '+response.status);
   const data=await response.json(),current=data.current,daily=data.daily;
-  if(!current||!daily||!Number.isFinite(current.weather_code)||!Array.isArray(daily.temperature_2m_max)||!Array.isArray(daily.temperature_2m_min))throw new Error('Incomplete weather response');
+  if(!current||!daily||!Number.isFinite(current.weather_code)||!Number.isFinite(current.temperature_2m)||!Array.isArray(daily.temperature_2m_max)||!Number.isFinite(daily.temperature_2m_max[0])||!Array.isArray(daily.temperature_2m_min)||!Number.isFinite(daily.temperature_2m_min[0]))throw new Error('Incomplete weather response');
   weatherState={date:today,fetchedAt:Date.now(),code:current.weather_code,temperature:current.temperature_2m,feelsLike:current.apparent_temperature,humidity:current.relative_humidity_2m,precipitation:current.precipitation,cloudCover:current.cloud_cover,windSpeed:current.wind_speed_10m,high:daily.temperature_2m_max[0],low:daily.temperature_2m_min[0],rainChance:daily.precipitation_probability_max?.[0]??0,dailyCode:daily.weather_code?.[0]??current.weather_code,sunrise:daily.sunrise?.[0]??null,sunset:daily.sunset?.[0]??null};
   try{localStorage.setItem(WEATHER_KEY,JSON.stringify(weatherState));}catch{}
   weatherLastError=false;
