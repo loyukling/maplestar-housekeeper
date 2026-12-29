@@ -47,8 +47,9 @@ function renderGrowth(p){
  $('pet-growth-progress').max=g.max;$('pet-growth-progress').value=g.progress;
  $('pet-growth-next').textContent=g.next?'再照顧 '+(g.next.min-g.count)+' 次，解鎖 '+g.next.name:'永久成長階段已全部解鎖 ♡';
  $('pet-stage').dataset.growth=g.stage.key;
- const bond=bondOf(g.count),bondLabel=$('pet-bond-level'),bondCount=$('pet-bond-count'),bondProgress=$('pet-bond-progress'),bondNext=$('pet-bond-next');
- if(bondLabel)bondLabel.textContent=bond.unlocked?'Bond Lv. '+bond.level:'尚未解鎖';
+ const bond=bondOf(g.count),bondCard=$('pet-bond-card'),bondLabel=$('pet-bond-level'),bondCount=$('pet-bond-count'),bondProgress=$('pet-bond-progress'),bondNext=$('pet-bond-next');
+ if(bondCard)bondCard.hidden=!bond.unlocked;
+ if(bondLabel)bondLabel.textContent='Bond Lv. '+bond.level;
  if(bondCount)bondCount.textContent=bond.unlocked?'累計照顧 '+g.count.toLocaleString('zh-TW')+' 次':'星光伴侶後開啟';
  if(bondProgress){bondProgress.max=bond.max;bondProgress.value=bond.progress;}
  if(bondNext)bondNext.textContent=bond.unlocked?'再照顧 '+(bond.next-g.count)+' 次，升級至 Bond Lv. '+(bond.level+1):'達到 240 次照顧，解鎖陪伴等級';
