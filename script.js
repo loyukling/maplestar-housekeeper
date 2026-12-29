@@ -12,7 +12,7 @@ function validPet(raw,now){
  const xp=Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0;
  return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp,careCount:Number.isSafeInteger(raw.careCount)&&raw.careCount>=0?Math.min(raw.careCount,100000000):Math.floor(xp/5),startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt,lastFedAt:Number.isFinite(raw.lastFedAt)?Math.min(now,Math.max(0,raw.lastFedAt)):now,teaReminderShownFor:Number.isFinite(raw.teaReminderShownFor)?raw.teaReminderShownFor:0};
 }
-function advancePet(raw,now){const p=validPet(raw,now),hours=Math.min(12,Math.max(0,(now-p.updatedAt)/HOUR)); const decay=(v,r)=>Math.max(Math.min(v,30),v-hours*r);return {...p,hp:decay(p.hp,2),mp:decay(p.mp,1.5),happy:decay(p.happy,1.25),hygiene:decay(p.hygiene,1.2),updatedAt:now};}
+function advancePet(raw,now){const p=validPet(raw,now);return {...p,updatedAt:now};}
 // Growth is permanent and derived from every care interaction; XP remains a separate effective-action reward.
 const GROWTH_STAGES=Object.freeze([
  {min:0,name:'幼幼貓',key:'kitten',icon:'♡'},
@@ -56,7 +56,8 @@ function renderGrowth(p){
 function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=growthOf(p).index,beforeBond=bondOf(careCount(p)).level;const isCareAction=['feed','play','pat','clean','rest','hug'].includes(action);if(isCareAction)p.careCount=careCount(p)+1;let message='',effect='',applied=true;
  switch(action){
  case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);p.lastFedAt=now;p.teaReminderShownFor=0;message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
- case 'play':if(p.mp<15||p.hp<20){message='羅貓貓先陪我休息一下嘛……充飽電再一起玩！♡';effect='💤';applied=false;break;}p.mp=clamp(p.mp-15);p.hp=clamp(p.hp-5);p.hygiene=clamp(p.hygiene-5);p.happy=clamp(p.happy+18);message='耶！最喜歡跟羅貓貓玩了！玩完也要靠著你，不可以跑太遠喔～♡';effect='🧶';break;
+ case 'play':p.happy=clamp(p.happy+8);message='追到小球了！黃貓貓得意地把玩具推到你旁邊，邀請你一起欣賞戰利品～♡';effect='🧶';break;
+ case 'belly':p.happy=clamp(p.happy+8);message='欸、欸！肚肚只能摸一下下……呼嚕嚕，好啦，再給你摸一下。♡';effect='♡';break;
  case 'pat':applied=p.happy<99.5;p.happy=clamp(p.happy+12);message='呼嚕嚕……就是這個摸摸！羅貓貓的手手最溫柔了，再摸摸頭、摸摸下巴嘛～我還沒摸夠呢♡';effect='♡';break;
  case 'clean':applied=p.hygiene<99.5;p.hygiene=clamp(p.hygiene+24);message=applied?'洗香香之後，第一件事就是跑來找羅貓貓討抱抱！香香的我可以黏著你了嗎？♡':'我已經香噴噴了！快來抱抱我嘛，我想窩在羅貓貓懷裡～♡';effect='🫧';break;
  case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'羅貓貓陪我睡一下嘛……我要靠著你睡，醒來第一個還要討摸摸！':'睡飽飽了！我又有精神黏著羅貓貓了，先討一個抱抱充電♡';effect='💤';break;
@@ -68,8 +69,14 @@ const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
 let petState=initialPet(Date.now()),petStorage=true,petAnimation;
 let lastPetInteractionAt=Date.now(),lastActivityAt=Date.now(),idleAffectionIndex=0;
-const idleAffectionLines=['羅貓貓～可以先放下手邊的事，摸摸我嘛？我想被你寵一下♡','我沒有在偷看你喔……只是想一直待在羅貓貓旁邊嘛。','摸摸頭、摸摸臉，再抱抱！今天的撒嬌份額還沒用完呢♡','羅貓貓去哪裡，我就想跟到哪裡～讓我靠一下嘛！','呼嚕呼嚕……如果你現在有空，可以摸摸黃貓貓嗎？♡'];
+const idleAffectionLines=['黃貓貓趴在窗邊看雲，今天的雲朵好像棉花糖。','森林裡傳來小鳥的聲音，黃貓貓豎起耳朵聽了一會兒。','陽光剛好落在地毯上，這裡是最舒服的小角落。','黃貓貓把小球推到腳邊，自己玩得很開心。','今天也有好好生活呢。黃貓貓伸了個懶腰，繼續享受午後。','窗外的風輕輕吹過，黃貓貓的尾巴也跟著晃呀晃。'];
 const IDLE_AUTONOMY_MS=30*60*1000;
+const MEMORY_KEY='maplestar-companion-memory-v1';
+function readCompanionMemory(){try{const v=JSON.parse(localStorage.getItem(MEMORY_KEY));if(v&&typeof v==='object')return {firstMetAt:Number.isFinite(v.firstMetAt)?v.firstMetAt:Date.now(),lastInteractionAt:Number.isFinite(v.lastInteractionAt)?v.lastInteractionAt:0,actionCounts:v.actionCounts&&typeof v.actionCounts==='object'?v.actionCounts:{},scrapbook:Array.isArray(v.scrapbook)?v.scrapbook.slice(-8):[]};}catch{}return {firstMetAt:Date.now(),lastInteractionAt:0,actionCounts:{},scrapbook:[]};}
+let companionMemory=readCompanionMemory();
+function saveCompanionMemory(action){const now=Date.now();companionMemory.lastInteractionAt=now;if(action){companionMemory.actionCounts[action]=(Number(companionMemory.actionCounts[action])||0)+1;const names={feed:'一起吃點心',play:'追逐小球',pat:'摸摸頭',clean:'洗香香',rest:'一起休息',hug:'抱抱',belly:'摸摸肚肚'};companionMemory.scrapbook.push({at:now,label:names[action]||'一起相處'});companionMemory.scrapbook=companionMemory.scrapbook.slice(-8);}try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderCompanionMemory();}
+function renderCompanionMemory(){const node=$('companion-memory');if(!node)return;const entries=Object.entries(companionMemory.actionCounts);const favourite=entries.sort((a,b)=>b[1]-a[1])[0];const days=togetherDays(companionMemory.firstMetAt,Date.now());const recent=companionMemory.scrapbook.slice(-3).map(x=>x.label).join('、');node.textContent='我們一起生活第 '+days+' 天'+(favourite?' · 最常一起：'+({feed:'吃點心',play:'玩小球',pat:'摸摸頭',clean:'洗香香',rest:'休息',hug:'抱抱',belly:'摸肚肚'}[favourite[0]]||'相處'):' · 正在累積第一段回憶')+(recent?' · 小小回憶：'+recent:'');}
+const IDLE_DIALOGUE_INTERVAL=240000;
 let autonomousState='home';
 function setAutonomousState(state){
  autonomousState=state;
@@ -80,8 +87,12 @@ function setAutonomousState(state){
   return;
  }
  stage.dataset.autonomous=state;
- if(state==='sleeping')$('dialogue').textContent='呼嚕……羅貓貓還在忙嗎？黃貓貓先窩在小屋裡睡一下，醒來再來找你……💤';
- if(state==='playing')$('dialogue').textContent='喵！黃貓貓趁著空檔跑去森林探險啦！等一下就回來找羅貓貓～🐾';
+ if(state==='sleeping')$('dialogue').textContent='黃貓貓在軟軟的墊子上睡著了。這裡很安心，做個好夢吧……💤';
+ if(state==='exploring')$('dialogue').textContent='黃貓貓去森林散步，發現一片漂亮的葉子，正慢慢帶回小屋。🐾';
+ if(state==='playing')$('dialogue').textContent='黃貓貓正在追逐自己的小球，玩得不亦樂乎！🧶';
+ if(state==='relaxing')$('dialogue').textContent='黃貓貓在窗邊曬太陽，尾巴輕輕晃動。';
+ if(state==='noticing_max')$('dialogue').textContent='聽到熟悉的腳步聲，黃貓貓抬起頭，眼睛亮了起來。♡';
+ if(state==='affectionate')$('dialogue').textContent='黃貓貓走到你旁邊坐下，輕輕蹭了蹭你的手。♡';
 }
 function checkIdleAutonomy(){
  if(autonomousState!=='home'||document.hidden||Date.now()-lastActivityAt<IDLE_AUTONOMY_MS)return;
@@ -91,33 +102,29 @@ function markPageActivity(){
  const now=Date.now();
  if(autonomousState!=='home'){
   setAutonomousState('home');
-  $('dialogue').textContent='咦！羅貓貓回來了！黃貓貓也回家了～快給我摸摸和抱抱嘛♡';
+  $('dialogue').textContent='咦，你回來啦。黃貓貓抬起頭，慢慢走到你身邊。♡';
  }
  lastActivityAt=now;
  lastPetInteractionAt=now;
 }
 function readPet(){try{const raw=localStorage.getItem(PET_KEY);return raw?validPet(JSON.parse(raw),Date.now()):null;}catch{petStorage=false;return null;}}
 function savePet(){try{localStorage.setItem(PET_KEY,JSON.stringify(petState));petStorage=true;}catch{petStorage=false;} $('pet-save-note').textContent=petStorage?'照顧狀態儲存在此裝置 · 不影響遊戲內數值':'此瀏覽器無法儲存，狀態僅保留於此頁。';}
-function moodOf(p){return p.hp<45?'肚子餓了':p.mp<30?'有點累':p.hygiene<45?'想洗澡':p.happy<45?'想要摸摸':p.happy>=85?'超開心':'心情不錯';}
-function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=petState.mp<15||petState.hp<20;$('pet-play').title=$('pet-play').disabled?'先餵食或休息，恢復體力後再玩':'玩耍消耗 15 MP、5 HP、5 清潔度，增加 18 心情';$('pet-stage').dataset.mood=petState.mp<30?'tired':petState.happy>=85?'happy':'normal';}
-function checkTeaTimeReminder(){const now=Date.now();if(now-petState.lastFedAt<48*HOUR||petState.teaReminderShownFor===petState.lastFedAt)return;petState.teaReminderShownFor=petState.lastFedAt;lastPetInteractionAt=now;$('dialogue').textContent='羅貓貓……你已經好久沒有餵我了耶！黃貓貓肚肚空空，想跟你一起去喝茶姬嘛！帶我去嘛，好不好？♡';savePet();}
-function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();checkTeaTimeReminder();}
-function interactPet(action){markPageActivity();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
-petState=advancePet(readPet()||petState,Date.now());renderPet();savePet();checkTeaTimeReminder();
-for(const action of ['feed','play','pat','clean','rest','hug'])$('pet-'+action).addEventListener('click',()=>interactPet(action));
+function moodOf(p){return p.happy>=85?'開心':p.happy<45?'安靜放鬆':'自在';}
+const ambientWeather=['sunny','cloudy','drizzle'][Math.floor(Math.random()*3)];
+function setEnvironment(){const now=new Date(),hour=Number(new Intl.DateTimeFormat('en',{timeZone:zone,hour:'2-digit',hourCycle:'h23'}).format(now)),month=Number(new Intl.DateTimeFormat('en',{timeZone:zone,month:'numeric'}).format(now));const stage=$('pet-stage');stage.dataset.time=hour<6||hour>=19?'night':hour<10?'morning':hour>=16?'evening':'day';stage.dataset.season=month===12||month<=2?'winter':month<=4?'spring':month<=8?'summer':'autumn';stage.dataset.weather=ambientWeather;const labels={sunny:'晴朗',cloudy:'多雲',drizzle:'細雨'},seasons={winter:'冬日',spring:'春日',summer:'夏日',autumn:'秋日'};$('pet-weather').textContent=seasons[stage.dataset.season]+' · '+labels[ambientWeather];}
+function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=false;$('pet-play').title='隨時都可以一起玩，不消耗照顧數值';$('pet-stage').dataset.mood=petState.happy>=85?'happy':'normal';setEnvironment();}
+function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();}
+function interactPet(action){markPageActivity();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();saveCompanionMemory(action);$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
+petState=advancePet(readPet()||petState,Date.now());companionMemory.firstMetAt=Math.min(companionMemory.firstMetAt,petState.startedAt);try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderPet();savePet();renderCompanionMemory();
+for(const action of ['feed','play','pat','clean','rest','hug','belly'])$('pet-'+action).addEventListener('click',()=>interactPet(action));
 setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPet();markPageActivity();}});
 ['pointerdown','keydown','touchstart','scroll'].forEach(type=>document.addEventListener(type,markPageActivity,{passive:true,capture:true}));window.addEventListener('focus',markPageActivity);
 setInterval(checkIdleAutonomy,15000);
-setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastPetInteractionAt<45000)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},45000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}});
+setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastActivityAt<120000)return;const state=['relaxing','playing','exploring'][Math.floor(Math.random()*3)];setAutonomousState(state);setTimeout(()=>{if(autonomousState===state)setAutonomousState('home');},45000);},120000);
+setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastPetInteractionAt<IDLE_DIALOGUE_INTERVAL)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},15000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}if(e.key===MEMORY_KEY){companionMemory=readCompanionMemory();renderCompanionMemory();}});
 // Independent daily and weekly task state, using the existing Asia/Taipei calendar.
-const dailyBase=['陪伴黃貓貓','完成每日活動任務','領取活動獎勵','記得喝水'];
+const dailyBase=['完成每日活動任務','領取活動獎勵','記得喝水'];
 const weeklyQuests=['攻略周王','領取周王獎勵','記得分寶','完成一條龍'];
-const affectionGroups=[
- ['給黃貓貓一個抱抱','給黃貓貓一個摸摸','給黃貓貓一個甜甜的笑容'],
- ['給黃貓貓一個親親','給黃貓貓一個晚安吻','給黃貓貓一個愛心','給黃貓貓一句我愛你']
-];
-// A date-seeded choice is stable on reload and cannot repeat on consecutive days.
-function dailyAffection(date){const n=ordinal(date),group=affectionGroups[((n%2)+2)%2];let x=(n^0x9e3779b9)>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);x=(x^(x>>>15))>>>0;return group[x%group.length];}
 // MapleStar weekly reset: Thursday 08:00 Asia/Taipei (also Singapore).
 function questDate(now=Date.now()){return petDate(now-8*HOUR);}
 function weekStart(now=Date.now()){const shiftedDate=questDate(now),n=ordinal(shiftedDate),dow=new Date(n*86400000).getUTCDay();return new Date((n-((dow+3)%7))*86400000).toISOString().slice(0,10);}
@@ -127,8 +134,8 @@ const weeklyState={period:'',key:'',items:weeklyQuests,done:[],root:'weekly-ques
 function readQuestState(key,size){try{const v=JSON.parse(localStorage.getItem(key));if(Array.isArray(v)&&v.length===size&&v.every(x=>typeof x==='boolean'))return v;}catch{}return null;}
 function writeQuestState(state){try{localStorage.setItem(state.key,JSON.stringify(state.done));}catch{}}
 function renderQuestState(state){const root=$(state.root),period=state.period;root.replaceChildren();state.items.forEach((q,i)=>{const label=document.createElement('label'),box=document.createElement('input'),name=document.createElement('span');box.type='checkbox';box.checked=state.done[i];if(state===dailyState&&i===0){name.append(document.createTextNode('陪伴'));const strong=document.createElement('strong');strong.textContent='黃貓貓';name.append(strong);}else name.textContent=q;box.onchange=()=>{refreshQuestPeriods();if(period!==state.period)return;state.done[i]=box.checked;writeQuestState(state);};label.append(box,name);root.append(label);});}
-function loadQuestState(state,period){state.period=period;state.key=(state===dailyState?'maple-daily-quests-v2-':'maple-weekly-quests-v2-')+period;state.items=state===dailyState?[...dailyBase,dailyAffection(period)]:weeklyQuests;let stored=readQuestState(state.key,state.items.length);
- if(!stored){stored=state.items.map(()=>false);if(state===dailyState){const legacy=readQuestState('maple-quests-'+period,5);if(legacy)stored[1]=legacy[1];}else if(period==='2026-12-24'){stored=readQuestState('maple-weekly-quests-v1-2026-12-21',4)||stored;}state.done=stored;writeQuestState(state);}else state.done=stored;
+function loadQuestState(state,period){state.period=period;state.key=(state===dailyState?'maple-daily-quests-v2-':'maple-weekly-quests-v2-')+period;state.items=state===dailyState?dailyBase:weeklyQuests;let stored=readQuestState(state.key,state.items.length);
+ if(!stored){stored=state.items.map(()=>false);if(state===dailyState){let legacy=null;try{const sameKey=JSON.parse(localStorage.getItem(state.key));if(Array.isArray(sameKey)&&sameKey.length>=4)legacy=sameKey;}catch{}if(!legacy)legacy=readQuestState('maple-quests-'+period,5);if(legacy)stored=[!!legacy[1],!!legacy[2],!!legacy[3]];}else if(period==='2026-12-24'){stored=readQuestState('maple-weekly-quests-v1-2026-12-21',4)||stored;}state.done=stored;writeQuestState(state);}else state.done=stored;
  renderQuestState(state);
 }
 function refreshQuestPeriods(){const today=questDate(),weeklyStart=weekStart();if(dailyState.period!==today)loadQuestState(dailyState,today);if(weeklyState.period!==weeklyStart)loadQuestState(weeklyState,weeklyStart);}
