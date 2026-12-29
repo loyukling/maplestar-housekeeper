@@ -18,9 +18,9 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 - 黃貓貓 is a companion with an independent, gentle daily rhythm—not a pet that waits for chores. Max can visit or interact whenever convenient; there are no attendance streaks, care deadlines or guilt-based prompts.
 - **Autonomous life:** after 30 minutes without page activity, 黃貓貓 independently chooses to sleep or explore the forest. While the page remains open and quiet, it may also briefly play, relax or explore. Returning activity brings it home with a gentle greeting.
 - **Ambient scenes:** the cottage changes its light by local time (morning, day, evening and night), season (winter, spring, summer and autumn) and a lightweight, randomly selected local weather mood (sunny, cloudy or drizzle). No weather service or external tracking is used.
-- **Natural interactions:** click the cat for a head pat, or choose feeding, free play, bathing, resting, hugs and a slightly bashful belly rub. Play is always available and does not consume care values.
+- **Natural interactions:** click the cat for a head pat, or choose feeding, free play, bathing, resting, hugs and a slightly bashful belly rub. When Max returns, 黃貓貓 notices, looks up and comes over affectionately. Play is always available and does not consume care values.
 - **Gentle dialogue:** occasional ambient observations replace repeated requests for attention. The companion does not ask Max to return, express distress about absence or send notifications.
-- **Local companion memory:** the browser remembers the first meeting date, interaction preferences and up to eight recent interaction moments. The interface shows shared days, the most frequent interaction and a short memory recap. This data stays in browser local storage and is not sent to a server.
+- **Local companion memory:** the browser remembers the first meeting date, celebrates its anniversary, tracks interaction preferences and keeps up to eight recent interaction moments. The interface shows shared days, the most frequent interaction and a short memory recap. This data stays in browser local storage and is not sent to a server.
 - **No-penalty care:** HP, MP, happiness and hygiene do not decay with elapsed or offline time. The 48-hour feeding reminder has been removed. Missing a day, week or longer never causes illness, loss of affection, XP deductions or regression.
 - **Companionship Without Obligation:** No Obligation, No Punishment, Autonomous Life, Gentle Recognition and Emotional Safety are product-level design constraints for future features and code reviews.
 - Four optional care indicators (fullness/HP, energy/MP, happiness and hygiene) remain for continuity with existing saves; they are not deadlines and do not deteriorate while Max is away.
@@ -30,11 +30,9 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 ### 🗡️ Adventure quests
 | Daily activities | Weekly activities |
 | --- | --- |
-| | 攻略周王 |
 | 完成每日活動任務 | 領取周王獎勵 |
 | 領取活動獎勵 | 記得分寶 |
 | 記得喝水 | 完成一條龍 |
-| | |
 
 Daily tasks reset every day at **08:00** and weekly tasks reset on **Thursday at 08:00** (Asia/Taipei, UTC+8). Progress is saved on the current browser/device.
 
