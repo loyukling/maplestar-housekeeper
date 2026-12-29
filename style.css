@@ -192,3 +192,7 @@
 @media(prefers-reduced-motion:reduce){
  .pet-landscape .land-cloud,.pet-landscape .land-sun,.pet-landscape .land-flower,.pet-landscape .pet-spark{animation:none!important;translate:none!important;rotate:none!important;scale:1!important}
 }
+
+
+/* Gentle in-house Taiwan holiday reminder */
+.pet-speech.holiday-reminder{background:#fff0c9;border:1px solid #d8ad68;box-shadow:inset 3px 0 #d49a48;color:#684d2d;font-weight:700}
