@@ -113,12 +113,76 @@ function markPageActivity(){
 function readPet(){try{const raw=localStorage.getItem(PET_KEY);return raw?validPet(JSON.parse(raw),Date.now()):null;}catch{petStorage=false;return null;}}
 function savePet(){try{localStorage.setItem(PET_KEY,JSON.stringify(petState));petStorage=true;}catch{petStorage=false;} $('pet-save-note').textContent=petStorage?'照顧狀態儲存在此裝置 · 不影響遊戲內數值':'此瀏覽器無法儲存，狀態僅保留於此頁。';}
 function moodOf(p){return p.happy>=85?'開心':p.happy<45?'安靜放鬆':'自在';}
-const ambientWeather=['sunny','cloudy','drizzle'][Math.floor(Math.random()*3)];
-function setEnvironment(){const now=new Date(),hour=Number(new Intl.DateTimeFormat('en',{timeZone:zone,hour:'2-digit',hourCycle:'h23'}).format(now)),month=Number(new Intl.DateTimeFormat('en',{timeZone:zone,month:'numeric'}).format(now));const stage=$('pet-stage');stage.dataset.time=hour<6||hour>=19?'night':hour<10?'morning':hour>=16?'evening':'day';stage.dataset.season=month===12||month<=2?'winter':month<=4?'spring':month<=8?'summer':'autumn';stage.dataset.weather=ambientWeather;const labels={sunny:'晴朗',cloudy:'多雲',drizzle:'細雨'},seasons={winter:'冬日',spring:'春日',summer:'夏日',autumn:'秋日'};$('pet-weather').textContent=seasons[stage.dataset.season]+' · '+labels[ambientWeather];}
+// Banqiao, New Taipei City — Open-Meteo forecast API (no API key).
+const WEATHER_KEY='maplestar-banqiao-weather-v1';
+const WEATHER_URL='https://api.open-meteo.com/v1/forecast?latitude=25.0097&longitude=121.4591&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=1';
+const WEATHER_REFRESH_MS=30*60*1000;
+const WMO_WEATHER={
+ 0:{scene:'sunny',label:'晴朗',icon:'☀️'},1:{scene:'sunny',label:'大致晴朗',icon:'🌤️'},
+ 2:{scene:'cloudy',label:'局部多雲',icon:'⛅'},3:{scene:'cloudy',label:'陰天',icon:'☁️'},
+ 45:{scene:'fog',label:'有霧',icon:'🌫️'},48:{scene:'fog',label:'霧淞',icon:'🌫️'},
+ 51:{scene:'drizzle',label:'毛毛雨',icon:'🌦️'},53:{scene:'drizzle',label:'細雨',icon:'🌦️'},55:{scene:'drizzle',label:'密集細雨',icon:'🌧️'},
+ 56:{scene:'drizzle',label:'凍雨',icon:'🌧️'},57:{scene:'drizzle',label:'密集凍雨',icon:'🌧️'},
+ 61:{scene:'rain',label:'小雨',icon:'🌧️'},63:{scene:'rain',label:'中雨',icon:'🌧️'},65:{scene:'rain',label:'大雨',icon:'🌧️'},
+ 66:{scene:'rain',label:'凍雨',icon:'🌧️'},67:{scene:'rain',label:'強凍雨',icon:'🌧️'},
+ 71:{scene:'cold',label:'小雪',icon:'🌨️'},73:{scene:'cold',label:'中雪',icon:'🌨️'},75:{scene:'cold',label:'大雪',icon:'❄️'},77:{scene:'cold',label:'雪粒',icon:'❄️'},
+ 80:{scene:'rain',label:'短暫陣雨',icon:'🌦️'},81:{scene:'rain',label:'陣雨',icon:'🌧️'},82:{scene:'rain',label:'強陣雨',icon:'⛈️'},
+ 85:{scene:'cold',label:'陣雪',icon:'🌨️'},86:{scene:'cold',label:'強陣雪',icon:'🌨️'},
+ 95:{scene:'storm',label:'雷雨',icon:'⛈️'},96:{scene:'storm',label:'雷雨伴冰雹',icon:'⛈️'},99:{scene:'storm',label:'強雷雨伴冰雹',icon:'⛈️'}
+};
+function weatherForCode(code){return WMO_WEATHER[Number(code)]||{scene:'cloudy',label:'天氣變化中',icon:'☁️'};}
+function readWeatherCache(){try{const v=JSON.parse(localStorage.getItem(WEATHER_KEY));if(v&&typeof v==='object'&&typeof v.date==='string'&&Number.isFinite(v.fetchedAt)&&Number.isFinite(v.code))return v;}catch{}return null;}
+let weatherState=readWeatherCache(),weatherFetchInFlight=false,weatherLastError=false;
+function renderWeather(){
+ const stage=$('pet-stage'),node=$('pet-weather'),source=$('pet-weather-source');
+ if(!stage)return;
+ if(weatherState){
+  const w=weatherForCode(weatherState.code),sameDay=weatherState.date===day();
+  stage.dataset.weather=w.scene;
+  if(node){node.textContent='板橋 · '+w.icon+' '+w.label+(Number.isFinite(weatherState.temperature)?' '+Math.round(weatherState.temperature)+'°C':'');node.title=weatherState.date+' 預報：高 '+Math.round(weatherState.high)+'°C · 低 '+Math.round(weatherState.low)+'°C · 降雨機率 '+Math.round(weatherState.rainChance||0)+'%';}
+  if(source)source.textContent=(sameDay?'今日':'上次更新 '+weatherState.date)+' · 高 '+Math.round(weatherState.high)+'° / 低 '+Math.round(weatherState.low)+'°'+(weatherLastError?' · 天氣更新暫時失敗':'');
+ }else{
+  stage.dataset.weather='loading';
+  if(node)node.textContent='板橋 · 正在讀取天氣…';
+  if(source)source.textContent='即時天氣由 Open-Meteo 提供';
+ }
+}
+async function fetchBanqiaoWeather(force=false){
+ if(weatherFetchInFlight)return;
+ const today=day();
+ if(!force&&weatherState&&weatherState.date===today&&Date.now()-weatherState.fetchedAt<WEATHER_REFRESH_MS)return;
+ weatherFetchInFlight=true;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch(WEATHER_URL,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw new Error('Weather API HTTP '+response.status);
+  const data=await response.json(),current=data.current,daily=data.daily;
+  if(!current||!daily||!Number.isFinite(current.weather_code)||!Array.isArray(daily.temperature_2m_max)||!Array.isArray(daily.temperature_2m_min))throw new Error('Incomplete weather response');
+  weatherState={date:today,fetchedAt:Date.now(),code:current.weather_code,temperature:current.temperature_2m,feelsLike:current.apparent_temperature,humidity:current.relative_humidity_2m,precipitation:current.precipitation,cloudCover:current.cloud_cover,windSpeed:current.wind_speed_10m,high:daily.temperature_2m_max[0],low:daily.temperature_2m_min[0],rainChance:daily.precipitation_probability_max?.[0]??0,dailyCode:daily.weather_code?.[0]??current.weather_code,sunrise:daily.sunrise?.[0]??null,sunset:daily.sunset?.[0]??null};
+  try{localStorage.setItem(WEATHER_KEY,JSON.stringify(weatherState));}catch{}
+  weatherLastError=false;
+ }catch(error){
+  weatherLastError=true;
+  if(!weatherState)console.warn('Banqiao weather unavailable; showing neutral fallback.',error);
+ }finally{
+  clearTimeout(timeout);weatherFetchInFlight=false;renderWeather();
+ }
+}
+function setEnvironment(){
+ const now=new Date(),hour=Number(new Intl.DateTimeFormat('en',{timeZone:zone,hour:'2-digit',hourCycle:'h23'}).format(now)),month=Number(new Intl.DateTimeFormat('en',{timeZone:zone,month:'numeric'}).format(now));
+ const stage=$('pet-stage');if(!stage)return;
+ stage.dataset.time=hour<6||hour>=19?'night':hour<10?'morning':hour>=16?'evening':'day';
+ stage.dataset.season=month<=2?'winter':month<=5?'spring':month<=8?'summer':month<=11?'autumn':'winter';
+ renderWeather();
+}
 function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=false;$('pet-play').title='隨時都可以一起玩，不消耗照顧數值';$('pet-stage').dataset.mood=petState.happy>=85?'happy':'normal';setEnvironment();}
 function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();}
 function interactPet(action){markPageActivity();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();saveCompanionMemory(action);$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
 petState=advancePet(readPet()||petState,Date.now());companionMemory.firstMetAt=Math.min(companionMemory.firstMetAt,petState.startedAt);try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderPet();savePet();renderCompanionMemory();
+fetchBanqiaoWeather();
+setInterval(()=>fetchBanqiaoWeather(),WEATHER_REFRESH_MS);
+setInterval(setEnvironment,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchBanqiaoWeather();});
 for(const action of ['feed','play','pat','clean','rest','hug','belly'])$('pet-'+action).addEventListener('click',()=>interactPet(action));
 setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPet();markPageActivity();}});
 ['pointerdown','keydown','touchstart','scroll'].forEach(type=>document.addEventListener(type,markPageActivity,{passive:true,capture:true}));window.addEventListener('focus',markPageActivity);
