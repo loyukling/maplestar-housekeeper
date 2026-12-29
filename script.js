@@ -78,6 +78,7 @@ let companionMemory=readCompanionMemory();
 function saveCompanionMemory(action){const now=Date.now();companionMemory.lastInteractionAt=now;if(action){companionMemory.actionCounts[action]=(Number(companionMemory.actionCounts[action])||0)+1;const names={feed:'一起吃點心',play:'追逐小球',pat:'摸摸頭',clean:'洗香香',rest:'一起休息',hug:'抱抱',belly:'摸摸肚肚'};companionMemory.scrapbook.push({at:now,label:names[action]||'一起相處'});companionMemory.scrapbook=companionMemory.scrapbook.slice(-8);}try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderCompanionMemory();}
 function renderCompanionMemory(){const node=$('companion-memory');if(!node)return;const entries=Object.entries(companionMemory.actionCounts);const favourite=entries.sort((a,b)=>b[1]-a[1])[0];const days=togetherDays(companionMemory.firstMetAt,Date.now()),first=new Date(companionMemory.firstMetAt),now=new Date();const anniversary=first.getMonth()===now.getMonth()&&first.getDate()===now.getDate()&&now.getFullYear()>first.getFullYear();const recent=companionMemory.scrapbook.slice(-3).map(x=>x.label).join('、');node.textContent='我們一起生活第 '+days+' 天'+(anniversary?' · 今天是相遇紀念日 ♡':'')+(favourite?' · 最常一起：'+({feed:'吃點心',play:'玩小球',pat:'摸摸頭',clean:'洗香香',rest:'休息',hug:'抱抱',belly:'摸肚肚'}[favourite[0]]||'相處'):' · 正在累積第一段回憶')+(recent?' · 小小回憶：'+recent:'');}
 const IDLE_DIALOGUE_INTERVAL=240000;
+let holidayReminderActive=false;
 let autonomousState='home';
 function ambientContext(){
  const stage=$('pet-stage'),hour=Number(new Intl.DateTimeFormat('en',{timeZone:zone,hour:'2-digit',hourCycle:'h23'}).format(new Date()));
@@ -197,7 +198,7 @@ function setEnvironment(){
 }
 function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=false;$('pet-play').title='隨時都可以一起玩，不消耗照顧數值';$('pet-stage').dataset.mood=petState.happy>=85?'happy':'normal';setEnvironment();}
 function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();}
-function interactPet(action){markPageActivity();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();saveCompanionMemory(action);$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
+function interactPet(action){markPageActivity();holidayReminderActive=false;$('dialogue').classList.remove('holiday-reminder');const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();saveCompanionMemory(action);$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
 petState=advancePet(readPet()||petState,Date.now());companionMemory.firstMetAt=Math.min(companionMemory.firstMetAt,petState.startedAt);try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderPet();savePet();renderCompanionMemory();
 fetchBanqiaoWeather();
 setInterval(()=>fetchBanqiaoWeather(),WEATHER_REFRESH_MS);
@@ -208,7 +209,7 @@ setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{
 ['pointerdown','keydown','touchstart','scroll'].forEach(type=>document.addEventListener(type,markPageActivity,{passive:true,capture:true}));window.addEventListener('focus',markPageActivity);
 setInterval(checkIdleAutonomy,15000);
 setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastActivityAt<120000)return;const state=chooseAutonomousState(false);setAutonomousState(state);setTimeout(()=>{if(autonomousState===state)setAutonomousState('home');},45000);},120000);
-setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastPetInteractionAt<IDLE_DIALOGUE_INTERVAL)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},15000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}if(e.key===MEMORY_KEY){companionMemory=readCompanionMemory();renderCompanionMemory();}});
+setInterval(()=>{if(document.hidden||autonomousState!=='home'||holidayReminderActive||Date.now()-lastPetInteractionAt<IDLE_DIALOGUE_INTERVAL)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},15000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}if(e.key===MEMORY_KEY){companionMemory=readCompanionMemory();renderCompanionMemory();}});
 // Independent daily and weekly task state, using the existing Asia/Taipei calendar.
 const dailyBase=['完成每日活動任務','領取活動獎勵','記得喝水'];
 const weeklyQuests=['攻略周王','領取周王獎勵','記得分寶','完成一條龍'];
@@ -247,6 +248,20 @@ function renderTaiwanHolidays(){
  }
 }
 renderTaiwanHolidays();
+function renderTaiwanHolidayReminder(){
+ const today=day();
+ const upcoming=TAIWAN_HOLIDAYS.find(h=>ordinal(h.start)-ordinal(today)===3);
+ if(!upcoming)return;
+ const node=$('dialogue');if(!node)return;
+ const fmt=new Intl.DateTimeFormat('zh-TW',{timeZone:zone,month:'numeric',day:'numeric'});
+ const start=new Date(upcoming.start+'T12:00:00+08:00');
+ const end=new Date(upcoming.end+'T12:00:00+08:00');
+ const range=upcoming.start===upcoming.end?fmt.format(start):fmt.format(start)+'–'+fmt.format(end);
+ node.textContent='羅貓貓～提醒你！台灣「'+upcoming.name+'」三天後就開始放假啦（'+range+'）！記得確認 Max 的放假安排，先把休息和冒險時間留起來喔～♡';
+ node.classList.add('holiday-reminder');
+ holidayReminderActive=true;
+}
+renderTaiwanHolidayReminder();
 let data;function el(tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x;}
 function activeBoardEvent(e,today,clock){
  if(e.kind&&e.kind!=='official_event')return false;
