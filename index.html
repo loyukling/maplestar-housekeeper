@@ -87,16 +87,6 @@ main{width:100%;max-width:none;margin:0 auto;padding:clamp(12px,2vw,28px)}
 #pet-stage[data-growth] .cat-bow i{background:var(--growth-center,#e3a1a8);border-color:var(--growth-edge,#995969)}
 #pet-stage[data-growth="adventurer"] .pet-pat:after,#pet-stage[data-growth="guardian"] .pet-pat:after,#pet-stage[data-growth="starlight"] .pet-pat:after{content:"✦";position:absolute;right:6%;top:14%;font-size:24px;color:#fff8cd;text-shadow:0 1px 3px #7b7047;pointer-events:none}
 #pet-stage[data-growth="starlight"] .pet-pat:after{content:"✦ ★";color:#fff3a4}
-
-/* Replace the CSS-drawn pet with the supplied bow-tie cat portrait. */
-#pet-stage .pet-landscape{display:none}
-#pet-stage{background:#a9d3a8!important;display:flex;align-items:center;justify-content:center}
-#pet-stage .pet-pat{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent!important;opacity:1!important}
-#pet-stage .pet-portrait{display:block;width:min(100%,520px);height:100%;max-height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
-#pet-stage .pet-effect{z-index:5}
-#pet-stage .pet-life-layer{z-index:2}
-#pet-stage .pet-character{display:none!important}
-@media(prefers-reduced-motion:reduce){#pet-stage .pet-portrait{animation:none}}
 </style></head><body><main><header><img src="assets/fanzy_header.png" alt="黃貓貓森林小屋"><div class="banner"><h1>🍁 黃貓貓冒險小屋 🍁</h1><small>MAPLESTAR · 羅貓貓專屬</small><p id="today"></p></div></header><section id="virtual-pet" aria-labelledby="pet-title">
 <div class="pet-card">
 <div class="pet-stage" id="pet-stage" data-action="idle">
@@ -112,7 +102,7 @@ main{width:100%;max-width:none;margin:0 auto;padding:clamp(12px,2vw,28px)}
   </div>
   <span class="pet-day" id="pet-day">陪伴第 1 天</span>
   <span id="pet-mood" class="pet-mood">自在</span><span id="pet-weather" class="pet-weather" aria-live="polite">板橋 · 正在讀取天氣…</span><a id="pet-weather-source" class="pet-weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" aria-label="天氣資料來源 Open-Meteo">Weather by Open-Meteo</a>
-  <button type="button" id="pet-pat" class="pet-pat" aria-label="摸摸黃貓貓" title="摸摸黃貓貓"><img class="pet-portrait" src="assets/maplestar-cat.webp?v=20261230" alt="戴著水藍色蝴蝶結的可愛橘色小貓"></button>
+  <button type="button" id="pet-pat" class="pet-pat" aria-label="摸摸黃貓貓" title="摸摸黃貓貓"><div class="pet-character" role="img" aria-label="可愛的黃色小貓"><div class="cat-tail"></div><div class="cat-body"><span class="cat-belly"></span></div><div class="cat-head"><span class="cat-ear cat-ear-left"></span><span class="cat-ear cat-ear-right"></span><span class="cat-stripe stripe-left"></span><span class="cat-stripe stripe-right"></span><span class="cat-eye eye-left"></span><span class="cat-eye eye-right"></span><span class="cat-cheek cheek-left"></span><span class="cat-cheek cheek-right"></span><span class="cat-muzzle"><span class="cat-nose"></span><span class="cat-mouth">ω</span></span></div><span class="cat-bow"><i></i></span><span class="cat-paw paw-left"></span><span class="cat-paw paw-right"></span></div></button>
   <span id="pet-effect" class="pet-effect" aria-hidden="true"></span>
   <div class="pet-life-layer" aria-hidden="true"><span class="life-moon">☾</span><span class="life-stars">✦　⋆　✧</span><span class="life-sleep-bubble">💭</span><span class="life-butterfly">🦋</span><span class="life-mushrooms">🍄</span><span class="life-autumn-leaves">🍂</span><span class="life-teacup">🍵</span><span class="life-sunbeam">☀</span><span class="life-rain-window">☔</span></div>
 <span class="pet-touch-hint" aria-hidden="true">輕點黃貓貓摸摸 ♡</span>
