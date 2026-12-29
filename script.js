@@ -80,7 +80,7 @@ const IDLE_DIALOGUE_INTERVAL=240000;
 let autonomousState='home';
 function ambientContext(){
  const stage=$('pet-stage'),hour=Number(new Intl.DateTimeFormat('en',{timeZone:zone,hour:'2-digit',hourCycle:'h23'}).format(new Date()));
- return {hour,night:hour<6||hour>=20,afternoon:hour>=13&&hour<17,weather:stage?.dataset.weatherNow||stage?.dataset.weather||'cloudy',season:stage?.dataset.season||'spring'};
+ return {hour,night:hour<6||hour>=19,afternoon:hour>=13&&hour<17,weather:stage?.dataset.weatherNow||stage?.dataset.weather||'cloudy',season:stage?.dataset.season||'spring'};
 }
 function chooseAutonomousState(longIdle=false){
  const c=ambientContext(),roll=Math.random();
