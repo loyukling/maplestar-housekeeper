@@ -307,3 +307,74 @@
   .pet-landscape .pet-spark{rotate:none!important;scale:1!important}
 }
 
+ 
+/* Mobile-first layout hardening: keep every dashboard section reachable on phones. */
+@media(max-width:759px){
+  html,body{width:100%;min-width:0;overflow-x:hidden}
+  main{
+    display:flex!important;
+    flex-direction:column;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0;
+    padding:10px 12px 24px!important;
+    gap:10px;
+  }
+  main>*{width:100%;min-width:0;max-width:100%;grid-column:auto!important;grid-row:auto!important}
+  main>header{order:0;margin:0 0 4px}
+  main>#virtual-pet{order:1;margin:0;display:block;min-width:0}
+  main>#dashboard-side{order:2;display:flex!important;flex-direction:column;gap:10px;width:100%;min-width:0}
+  #dashboard-side>section{width:100%;min-width:0;margin:0}
+  main>#coupon-detail-panel{order:3;margin:0}
+  main>.banner,main>.stats,main>#status,main>#events,main>.valentine-gift{order:4}
+  main>.banner,main>.stats,main>#status,main>#events,main>.valentine-gift{margin-top:0;margin-bottom:0}
+  header img{width:100%;height:auto;object-fit:contain}
+  .pet-card,.pet-body,#quest-panel,#coupon-panel,#coupon-detail-panel{min-width:0}
+  .pet-stage{width:100%;min-height:220px}
+  .pet-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+  .pet-actions button{min-width:0;min-height:68px;padding:9px 3px}
+  .pet-actions b{font-size:13px}
+  .pet-actions small{font-size:10px;white-space:normal}
+  #quest-panel{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  #quest-panel>.banner{grid-column:1}
+  #quest-panel .quest-group+.quest-group{border-left:0;border-top:1px solid #d5b780;margin-top:0;padding:14px 0 0}
+  #quest-panel .quest-heading{flex-direction:row;align-items:baseline;gap:8px}
+  #coupon-events{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #events{grid-template-columns:minmax(0,1fr)}
+  .coupon-controls{grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto}
+  button,.link{min-height:44px}
+  input,select{max-width:100%}
+}
+@media(max-width:420px){
+  main{padding:8px 9px 20px!important}
+  section,.banner{padding:11px;margin:8px 0}
+  #virtual-pet{padding:6px;border-radius:20px}
+  .pet-card{padding:5px;border-radius:18px}
+  .pet-stage{aspect-ratio:1.28;min-height:210px}
+  .pet-day,.pet-mood{top:8px;padding:4px 7px;font-size:10px}
+  .pet-weather{top:40px;left:8px;font-size:9px}
+  .pet-body{padding:9px 7px 11px}
+  .pet-head h2{font-size:19px}
+  .pet-level{font-size:10px}
+  .pet-speech{font-size:12px;padding:10px;min-height:0}
+  .pet-meters{gap:9px 10px}
+  .pet-stat-label{font-size:11px}
+  .pet-stat-label span{font-size:10px}
+  .pet-actions{gap:6px;margin:10px 0 7px}
+  .pet-actions button{min-height:66px;border-radius:12px}
+  .pet-actions button>span{font-size:23px}
+  .pet-actions b{font-size:12px}
+  .pet-actions small{font-size:9px}
+  #coupon-events{gap:7px}
+  #coupon-events>.coupon-event{padding:8px}
+  .coupon-controls{grid-template-columns:1fr auto}
+  .coupon-controls label{grid-column:1/-1}
+  .coupon-controls input{min-width:0}
+}
+@media(max-width:340px){
+  .pet-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #coupon-events{grid-template-columns:minmax(0,1fr)}
+  .pet-stage{aspect-ratio:1.15;min-height:195px}
+  .pet-character{scale:1}
+  .pet-day{max-width:45%;overflow:hidden;text-overflow:ellipsis}
+}
