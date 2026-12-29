@@ -174,3 +174,21 @@
 .holiday-source a{color:#456b38;font-weight:700}
 .holiday-note{margin-bottom:0}
 @media(max-width:520px){.holiday-list{grid-template-columns:1fr}.holiday-item{grid-template-columns:minmax(95px,.65fr) minmax(0,1.35fr)}}
+
+
+/* Gentle ambient motion for the woodland background */
+.pet-landscape .land-cloud{animation:cloud-drift 28s ease-in-out infinite alternate;will-change:transform}
+.pet-landscape .cloud-b{animation-duration:36s;animation-direction:alternate-reverse}
+.pet-landscape .land-sun{animation:sun-glow 5s ease-in-out infinite;transform-origin:center}
+.pet-landscape .land-flower{transform-origin:50% 100%;animation:flower-sway 4.5s ease-in-out infinite}
+.pet-landscape .flower-b{animation-delay:-1.7s;animation-duration:5.2s}
+.pet-landscape .flower-c{animation-delay:-2.8s;animation-duration:4s}
+.pet-landscape .pet-spark{animation:background-twinkle 3.6s ease-in-out infinite}
+.pet-landscape .spark-two{animation-delay:-1.8s}
+@keyframes cloud-drift{from{translate:-5px 0}to{translate:9px 2px}}
+@keyframes sun-glow{0%,100%{filter:brightness(1);box-shadow:0 0 0 8px #f9f8cf44,0 0 14px #fff4b866}50%{filter:brightness(1.06);box-shadow:0 0 0 12px #f9f8cf33,0 0 23px #fff4b899}}
+@keyframes flower-sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+@keyframes background-twinkle{0%,100%{opacity:.45;scale:.88}50%{opacity:1;scale:1.12}}
+@media(prefers-reduced-motion:reduce){
+ .pet-landscape .land-cloud,.pet-landscape .land-sun,.pet-landscape .land-flower,.pet-landscape .pet-spark{animation:none!important;translate:none!important;rotate:none!important;scale:1!important}
+}
