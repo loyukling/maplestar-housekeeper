@@ -75,7 +75,7 @@ const MEMORY_KEY='maplestar-companion-memory-v1';
 function readCompanionMemory(){try{const v=JSON.parse(localStorage.getItem(MEMORY_KEY));if(v&&typeof v==='object')return {firstMetAt:Number.isFinite(v.firstMetAt)?v.firstMetAt:Date.now(),lastInteractionAt:Number.isFinite(v.lastInteractionAt)?v.lastInteractionAt:0,actionCounts:v.actionCounts&&typeof v.actionCounts==='object'?v.actionCounts:{},scrapbook:Array.isArray(v.scrapbook)?v.scrapbook.slice(-8):[]};}catch{}return {firstMetAt:Date.now(),lastInteractionAt:0,actionCounts:{},scrapbook:[]};}
 let companionMemory=readCompanionMemory();
 function saveCompanionMemory(action){const now=Date.now();companionMemory.lastInteractionAt=now;if(action){companionMemory.actionCounts[action]=(Number(companionMemory.actionCounts[action])||0)+1;const names={feed:'一起吃點心',play:'追逐小球',pat:'摸摸頭',clean:'洗香香',rest:'一起休息',hug:'抱抱',belly:'摸摸肚肚'};companionMemory.scrapbook.push({at:now,label:names[action]||'一起相處'});companionMemory.scrapbook=companionMemory.scrapbook.slice(-8);}try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderCompanionMemory();}
-function renderCompanionMemory(){const node=$('companion-memory');if(!node)return;const entries=Object.entries(companionMemory.actionCounts);const favourite=entries.sort((a,b)=>b[1]-a[1])[0];const days=togetherDays(companionMemory.firstMetAt,Date.now());const recent=companionMemory.scrapbook.slice(-3).map(x=>x.label).join('、');node.textContent='我們一起生活第 '+days+' 天'+(favourite?' · 最常一起：'+({feed:'吃點心',play:'玩小球',pat:'摸摸頭',clean:'洗香香',rest:'休息',hug:'抱抱',belly:'摸肚肚'}[favourite[0]]||'相處'):' · 正在累積第一段回憶')+(recent?' · 小小回憶：'+recent:'');}
+function renderCompanionMemory(){const node=$('companion-memory');if(!node)return;const entries=Object.entries(companionMemory.actionCounts);const favourite=entries.sort((a,b)=>b[1]-a[1])[0];const days=togetherDays(companionMemory.firstMetAt,Date.now()),first=new Date(companionMemory.firstMetAt),now=new Date();const anniversary=first.getMonth()===now.getMonth()&&first.getDate()===now.getDate()&&now.getFullYear()>first.getFullYear();const recent=companionMemory.scrapbook.slice(-3).map(x=>x.label).join('、');node.textContent='我們一起生活第 '+days+' 天'+(anniversary?' · 今天是相遇紀念日 ♡':'')+(favourite?' · 最常一起：'+({feed:'吃點心',play:'玩小球',pat:'摸摸頭',clean:'洗香香',rest:'休息',hug:'抱抱',belly:'摸肚肚'}[favourite[0]]||'相處'):' · 正在累積第一段回憶')+(recent?' · 小小回憶：'+recent:'');}
 const IDLE_DIALOGUE_INTERVAL=240000;
 let autonomousState='home';
 function setAutonomousState(state){
@@ -101,8 +101,9 @@ function checkIdleAutonomy(){
 function markPageActivity(){
  const now=Date.now();
  if(autonomousState!=='home'){
-  setAutonomousState('home');
-  $('dialogue').textContent='咦，你回來啦。黃貓貓抬起頭，慢慢走到你身邊。♡';
+  setAutonomousState('noticing_max');
+  setTimeout(()=>{if(autonomousState==='noticing_max')setAutonomousState('affectionate');},700);
+  setTimeout(()=>{if(autonomousState==='affectionate')setAutonomousState('home');},2800);
  }
  lastActivityAt=now;
  lastPetInteractionAt=now;
@@ -120,7 +121,7 @@ for(const action of ['feed','play','pat','clean','rest','hug','belly'])$('pet-'+
 setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPet();markPageActivity();}});
 ['pointerdown','keydown','touchstart','scroll'].forEach(type=>document.addEventListener(type,markPageActivity,{passive:true,capture:true}));window.addEventListener('focus',markPageActivity);
 setInterval(checkIdleAutonomy,15000);
-setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastActivityAt<120000)return;const state=['relaxing','playing','exploring'][Math.floor(Math.random()*3)];setAutonomousState(state);setTimeout(()=>{if(autonomousState===state)setAutonomousState('home');},45000);},120000);
+setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastActivityAt<120000)return;const state=['relaxing','playing','exploring','affectionate'][Math.floor(Math.random()*4)];setAutonomousState(state);setTimeout(()=>{if(autonomousState===state)setAutonomousState('home');},45000);},120000);
 setInterval(()=>{if(document.hidden||autonomousState!=='home'||Date.now()-lastPetInteractionAt<IDLE_DIALOGUE_INTERVAL)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},15000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}if(e.key===MEMORY_KEY){companionMemory=readCompanionMemory();renderCompanionMemory();}});
 // Independent daily and weekly task state, using the existing Asia/Taipei calendar.
 const dailyBase=['完成每日活動任務','領取活動獎勵','記得喝水'];
