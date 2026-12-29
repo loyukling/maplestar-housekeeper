@@ -159,21 +159,6 @@
 
 .pet-bond[hidden]{display:none!important}
 
-/* Taiwan 2027 official public-holiday panel */
-#taiwan-holidays{background:#fff9e9;border:1px solid #d5b780;border-radius:14px;padding:16px;color:#604c38}
-.holiday-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.holiday-heading h2{margin:0;font-size:19px;color:#80543e}
-.holiday-heading span{font-size:12px;color:#8b6848;background:#f6dfab;border-radius:20px;padding:5px 9px}
-.holiday-intro,.holiday-note,.holiday-source{font-size:12px;line-height:1.6;color:#75583f}
-.holiday-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
-.holiday-item{display:grid;grid-template-columns:minmax(88px,.7fr) minmax(0,1.3fr);gap:9px;align-items:center;background:#fffdf5;border:1px solid #ead9b7;border-radius:9px;padding:10px;min-width:0}
-.holiday-dates strong,.holiday-dates small,.holiday-details b,.holiday-details small{display:block}
-.holiday-dates strong{font-size:14px;color:#a15d48}
-.holiday-dates small,.holiday-details small{font-size:11px;line-height:1.5;color:#806b55;margin-top:3px}
-.holiday-details b{font-size:13px;line-height:1.4;color:#604c38}
-.holiday-source a{color:#456b38;font-weight:700}
-.holiday-note{margin-bottom:0}
-@media(max-width:520px){.holiday-list{grid-template-columns:1fr}.holiday-item{grid-template-columns:minmax(95px,.65fr) minmax(0,1.35fr)}}
 
 
 /* Gentle ambient motion for the woodland background */
@@ -206,8 +191,7 @@
  main>#dashboard-side{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
  #dashboard-side>section{margin:0;padding:12px;min-width:0}
  #dashboard-side>#quest-panel{grid-column:1/-1}
- #dashboard-side>#coupon-panel{grid-column:1}
- #dashboard-side>#taiwan-holidays{grid-column:2}
+ #dashboard-side>#coupon-panel{grid-column:1/-1}
  main>#coupon-detail-panel{margin-top:8px}
 }
 @media(min-width:820px){
