@@ -144,8 +144,8 @@ function renderWeather(){
   if(source)source.textContent=(sameDay?'今日預報 '+dailyW.icon+' '+dailyW.label:'上次更新 '+weatherState.date)+' · 高 '+Math.round(weatherState.high)+'° / 低 '+Math.round(weatherState.low)+'°'+(weatherLastError?' · 天氣更新暫時失敗':'');
  }else{
   stage.dataset.weather='loading';
-  if(node)node.textContent='板橋 · 正在讀取天氣…';
-  if(source)source.textContent='即時天氣由 Open-Meteo 提供';
+  if(node)node.textContent=weatherLastError?'板橋 · 天氣暫時無法取得':'板橋 · 正在讀取天氣…';
+  if(source)source.textContent=weatherLastError?'保留中性小屋場景 · Open-Meteo':'即時天氣由 Open-Meteo 提供';
  }
 }
 async function fetchBanqiaoWeather(force=false){
