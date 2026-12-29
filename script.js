@@ -38,27 +38,30 @@ function renderGrowth(p){
 }
 function petAction(raw,action,now){const p=advancePet(raw,now);let message='',effect='',applied=true;
  switch(action){
- case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);message='謝謝羅貓貓餵我！吃飽了才有力氣繼續黏著你～';effect='🐟';break;
- case 'play':if(p.mp<15||p.hp<20){message='羅貓貓先陪我休息一下嘛……充飽電再一起玩！♡';effect='💤';applied=false;break;}p.mp=clamp(p.mp-15);p.hp=clamp(p.hp-5);p.hygiene=clamp(p.hygiene-5);p.happy=clamp(p.happy+18);message='跟羅貓貓玩最開心了！再陪我一下下嘛～';effect='🧶';break;
- case 'pat':applied=p.happy<99.5;p.happy=clamp(p.happy+12);message='呼嚕呼嚕……羅貓貓的手手最溫柔了！再摸摸嘛♡';effect='♡';break;
- case 'clean':applied=p.hygiene<99.5;p.hygiene=clamp(p.hygiene+24);message=applied?'洗香香之後，第一個想討羅貓貓的抱抱！':'我已經香噴噴了，可以抱緊緊了嗎？♡';effect='🫧';break;
- case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'羅貓貓陪我睡一下嘛……醒來還要討抱抱！':'睡飽飽了！現在要羅貓貓抱抱充電♡';effect='💤';break;
- case 'hug':applied=p.happy<99.5;p.happy=clamp(p.happy+16);message='呀！羅貓貓抱抱！最喜歡被你抱緊緊了～再抱一下下嘛♡';effect='🫂';break;
+ case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
+ case 'play':if(p.mp<15||p.hp<20){message='羅貓貓先陪我休息一下嘛……充飽電再一起玩！♡';effect='💤';applied=false;break;}p.mp=clamp(p.mp-15);p.hp=clamp(p.hp-5);p.hygiene=clamp(p.hygiene-5);p.happy=clamp(p.happy+18);message='耶！最喜歡跟羅貓貓玩了！玩完也要靠著你，不可以跑太遠喔～♡';effect='🧶';break;
+ case 'pat':applied=p.happy<99.5;p.happy=clamp(p.happy+12);message='呼嚕嚕……就是這個摸摸！羅貓貓的手手最溫柔了，再摸摸頭、摸摸下巴嘛～我還沒摸夠呢♡';effect='♡';break;
+ case 'clean':applied=p.hygiene<99.5;p.hygiene=clamp(p.hygiene+24);message=applied?'洗香香之後，第一件事就是跑來找羅貓貓討抱抱！香香的我可以黏著你了嗎？♡':'我已經香噴噴了！快來抱抱我嘛，我想窩在羅貓貓懷裡～♡';effect='🫧';break;
+ case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'羅貓貓陪我睡一下嘛……我要靠著你睡，醒來第一個還要討摸摸！':'睡飽飽了！我又有精神黏著羅貓貓了，先討一個抱抱充電♡';effect='💤';break;
+ case 'hug':applied=p.happy<99.5;p.happy=clamp(p.happy+16);message='呀——羅貓貓抱抱！我要把臉埋進你懷裡呼嚕呼嚕……再抱久一點嘛，我最喜歡黏著你了♡';effect='🫂';break;
  default:applied=false;message='今天也一起冒險吧！♡';
  }if(applied){const level=Math.floor(p.xp/100),beforeGrowth=growthOf(p).index;p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';const growth=growthOf(p);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}}return {state:p,message,effect,applied};
 }
 const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
 let petState=initialPet(Date.now()),petStorage=true,petAnimation;
+let lastPetInteractionAt=Date.now(),idleAffectionIndex=0;
+const idleAffectionLines=['羅貓貓～可以先放下手邊的事，摸摸我嘛？我想被你寵一下♡','我沒有在偷看你喔……只是想一直待在羅貓貓旁邊嘛。','摸摸頭、摸摸臉，再抱抱！今天的撒嬌份額還沒用完呢♡','羅貓貓去哪裡，我就想跟到哪裡～讓我靠一下嘛！','呼嚕呼嚕……如果你現在有空，可以摸摸黃貓貓嗎？♡'];
 function readPet(){try{const raw=localStorage.getItem(PET_KEY);return raw?validPet(JSON.parse(raw),Date.now()):null;}catch{petStorage=false;return null;}}
 function savePet(){try{localStorage.setItem(PET_KEY,JSON.stringify(petState));petStorage=true;}catch{petStorage=false;} $('pet-save-note').textContent=petStorage?'照顧狀態儲存在此裝置 · 不影響遊戲內數值':'此瀏覽器無法儲存，狀態僅保留於此頁。';}
 function moodOf(p){return p.hp<45?'肚子餓了':p.mp<30?'有點累':p.hygiene<45?'想洗澡':p.happy<45?'想要摸摸':p.happy>=85?'超開心':'心情不錯';}
 function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=petState.mp<15||petState.hp<20;$('pet-play').title=$('pet-play').disabled?'先餵食或休息，恢復體力後再玩':'玩耍消耗 15 MP、5 HP、5 清潔度，增加 18 心情';$('pet-stage').dataset.mood=petState.mp<30?'tired':petState.happy>=85?'happy':'normal';}
 function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();}
-function interactPet(action){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
+function interactPet(action){lastPetInteractionAt=Date.now();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
 petState=advancePet(readPet()||petState,Date.now());renderPet();savePet();
 for(const action of ['feed','play','pat','clean','rest','hug'])$('pet-'+action).addEventListener('click',()=>interactPet(action));
-setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPet();});window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}});
+setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPet();});
+setInterval(()=>{if(document.hidden||Date.now()-lastPetInteractionAt<45000)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},45000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}});
 // Independent daily and weekly task state, using the existing Asia/Taipei calendar.
 const dailyBase=['陪伴黃貓貓','完成每日活動任務','領取活動獎勵','記得喝水'];
 const weeklyQuests=['攻略周王','領取周王獎勵','記得分寶','完成一條龍'];
