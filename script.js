@@ -85,7 +85,7 @@ function setAutonomousState(state){
 }
 function checkIdleAutonomy(){
  if(autonomousState!=='home'||document.hidden||Date.now()-lastActivityAt<IDLE_AUTONOMY_MS)return;
- setAutonomousState(Math.random()<0.5?'sleeping':'playing');
+ setAutonomousState(Math.random()<0.5?'sleeping':'exploring');
 }
 function markPageActivity(){
  const now=Date.now();
