@@ -156,3 +156,5 @@
 @media(prefers-reduced-motion:reduce){.pet-life-layer span,.pet-stage[data-autonomous="exploring"] .pet-character,.pet-stage[data-autonomous="sleeping"] .cat-mouth{animation:none!important}}
 
 .pet-stage[data-autonomous="exploring"] .pet-pat{opacity:1}
+
+.pet-bond[hidden]{display:none!important}
