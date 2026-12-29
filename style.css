@@ -139,7 +139,6 @@
 .pet-stage[data-autonomous="tea_time"] .pet-character{animation:cat-breathe 4s ease-in-out infinite}
 .pet-stage[data-autonomous="stargazing"] .life-moon{display:block;right:15%;top:18%;font-size:32px;color:#fff3c3;text-shadow:0 0 15px #fff1b2}
 .pet-stage[data-autonomous="stargazing"] .pet-character .cat-head{transform:translateY(-7px)}
-.pet-stage[data-time="night"] .pet-stage .land-cottage .cottage-window{filter:brightness(1.8);box-shadow:0 0 12px #ffe6a0}
 .pet-stage[data-time="night"] .land-cottage .cottage-window{filter:brightness(1.8);box-shadow:0 0 12px #ffe6a0}
 .pet-stage[data-autonomous="sleeping"] .pet-character{animation:cat-breathe 3.8s ease-in-out infinite}
 .pet-stage[data-autonomous="sleeping"] .cat-eye{height:3px;top:45px;animation:none;border-radius:8px}
@@ -155,3 +154,5 @@
 @keyframes life-sun-glow{0%,100%{opacity:.7;transform:scale(.95)}50%{opacity:1;transform:scale(1.12)}}
 @keyframes life-tea-steam{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:1;transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.pet-life-layer span,.pet-stage[data-autonomous="exploring"] .pet-character,.pet-stage[data-autonomous="sleeping"] .cat-mouth{animation:none!important}}
+
+.pet-stage[data-autonomous="exploring"] .pet-pat{opacity:1}
