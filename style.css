@@ -83,3 +83,6 @@
 
 .pet-stage[data-autonomous="noticing_max"] .cat-head{transform:translateY(-5px) scale(1.04)}
 .pet-stage[data-autonomous="affectionate"] .pet-character{animation:cat-hop .45s ease-in-out 2}
+
+.pet-stage[data-autonomous="playing"] .pet-character{opacity:1;transform:translateX(-50%);animation:cat-hop .65s ease-in-out infinite}
+.pet-stage[data-autonomous="playing"]::after{content:"🧶 黃貓貓正在追逐小球，玩得好開心！";white-space:normal;top:42%;left:12%;right:12%;padding:9px;background:#fffdf0c9;border-radius:14px;text-align:center;color:#5d684c;font-size:clamp(12px,3.4vw,16px);font-weight:700;pointer-events:none}
