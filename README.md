@@ -1,110 +1,113 @@
-# 🍁 MapleStar Housekeeper — Valentine's Edition
+# 🍁 MapleStar Housekeeper — 情人節特別版
 
 **黃貓貓冒險小屋 · MAPLESTAR · 羅貓貓專屬**
 
-A personal MapleStar adventure companion built for Max, combining an interactive virtual cat, daily and weekly quest checklists, and an event-reward dashboard.
+這是一個為 Max 打造的 MapleStar 個人冒險小幫手，結合互動式虛擬貓咪、每日與每週任務清單，以及活動獎勵追蹤儀表板。
 
-**Valentine's Day · 14 February 2027**
+**情人節 · 2027 年 2 月 14 日**
 
-[Open MapleStar Housekeeper](https://loyukling.github.io/maplestar-housekeeper/) · [官方楓星網站](https://maplestar.io/zh-tw)
+[開啟 MapleStar Housekeeper](https://loyukling.github.io/maplestar-housekeeper/) · [楓星官方網站](https://maplestar.io/zh-tw)
 
 > 願每一次冒險都有好運相伴，每一張加倍券都不再錯過。  
 > Love, 黃貓貓
 
-## Features
+## 功能介紹
 
-### 🐱 Virtual companion
+### 🐱 虛擬貓咪夥伴
 
-- 黃貓貓 is a companion with an independent, gentle daily rhythm—not a pet that waits for chores. Max can visit or interact whenever convenient; there are no attendance streaks, care deadlines or guilt-based prompts.
-- **Autonomous life:** after 30 minutes without page activity, 黃貓貓 independently chooses to sleep or explore the forest. While the page remains open and quiet, it may also briefly play, relax or explore. Returning activity brings it home with a gentle greeting.
-- **Live Banqiao weather:** the cottage fetches current conditions and today's forecast for Banqiao, New Taipei City (25.0097, 121.4591) from the Open-Meteo Forecast API. Today's forecast condition (sunny, cloudy, fog, drizzle, rain, storm or cold) sets the scene, while current conditions drive live rain/storm effects; current temperature, today's high/low and precipitation probability are displayed. The data refreshes every 30 minutes and when the page becomes visible; the last successful result is cached locally for offline/API-failure fallback. No API key or personal location is used. Weather attribution: [Open-Meteo](https://open-meteo.com/).
-- **Natural interactions:** click the cat for a head pat, or choose feeding, free play, bathing, resting, hugs and a slightly bashful belly rub. When Max returns, 黃貓貓 notices, looks up and comes over affectionately. Play is always available and does not consume care values.
-- **Gentle dialogue:** occasional ambient observations replace repeated requests for attention. The companion does not ask Max to return, express distress about absence or send notifications.
-- **Local companion memory:** the browser remembers the first meeting date, celebrates its anniversary, tracks interaction preferences and keeps up to eight recent interaction moments. The interface shows shared days, the most frequent interaction and a short memory recap. This data stays in browser local storage and is not sent to a server.
-- **No-penalty care:** HP, MP, happiness and hygiene do not decay with elapsed or offline time. The 48-hour feeding reminder has been removed. Missing a day, week or longer never causes illness, loss of affection, XP deductions or regression.
-- **Companionship Without Obligation:** this is the product's permanent design contract:
-  1. **No Obligation:** every interaction is optional; no daily pet-care task, login streak or attendance reward.
-  2. **No Punishment:** absence never causes decay, illness, lost affection, lost XP or regression.
-  3. **Autonomous Life:** 黃貓貓 continues to sleep, play, relax and explore without user input.
-  4. **Gentle Recognition:** it recognises a return with a warm reaction, but never monitors detailed activity or pressures Max to return.
-  5. **Emotional Safety:** no guilt-based dialogue, distress messages, urgency prompts or absence notifications.
-- Future features and code reviews must preserve all five principles.
-- Four optional care indicators (fullness/HP, energy/MP, happiness and hygiene) remain for continuity with existing saves; they are not deadlines and do not deteriorate while Max is away.
-- Experience, permanent growth stages, Bond Level and companionship days remain browser-local. Existing care history and saved values are preserved.
-- Care values are for the virtual companion only, not live game character statistics.
+- 黃貓貓是一位擁有自主生活節奏的溫柔夥伴，而不是等待主人完成日常工作的寵物。Max 可以在方便的時候隨時探望或互動；系統不設出席連續紀錄、照顧期限，也不會使用使人內疚的提示。
+- **自主生活：** 頁面連續 30 分鐘沒有活動後，黃貓貓會自行選擇睡覺或到森林探險。只要頁面保持開啟且沒有互動，牠也可能短暫玩耍、休息或探索。Max 回到頁面時，黃貓貓會回到小屋並溫柔地打招呼。
+- **板橋即時天氣：** 小屋會透過 Open-Meteo Forecast API，取得新北市板橋區（25.0097, 121.4591）的目前天氣及每日預報。每日預報天氣（晴朗、多雲、有霧、毛毛雨、下雨、雷雨或寒冷天氣）會決定場景氛圍；目前天氣則控制即時雨勢及雷雨動畫。介面會顯示目前氣溫、當日最高／最低溫及降雨機率。天氣資料每 30 分鐘更新一次，並會在頁面重新顯示時檢查是否需要更新；最近一次成功取得的資料會儲存在瀏覽器本機，供離線或 API 暫時失效時使用。不需要 API Key，也不會讀取 Max 的個人位置。天氣資料來源：[Open-Meteo](https://open-meteo.com/)。
+- **自然互動：** 可以點擊黃貓貓摸摸牠的頭，也可以選擇餵食、自由玩耍、洗澡、休息、抱抱，以及有點害羞的摸肚肚。Max 回來時，黃貓貓會注意到熟悉的腳步聲、抬起頭並親暱地靠近。玩耍隨時都可以進行，不會消耗照顧數值。
+- **溫柔對話：** 黃貓貓偶爾會分享生活中的小觀察，取代反覆要求關注的訊息。牠不會要求 Max 回來、不會因為 Max 離開而表現痛苦，也不會發送通知。
+- **本機陪伴記憶：** 瀏覽器會記錄初次相遇日期、紀念日、互動偏好，以及最近最多八則互動時刻。介面會顯示共同生活天數、最常進行的互動，以及近期回憶摘要。這些資料只儲存在瀏覽器 Local Storage，不會傳送至伺服器。
+- **不懲罰式照顧：** HP、MP、幸福度及清潔度不會隨時間或離線時間下降。48 小時餵食提醒已移除。即使一天、一週或更長時間沒有登入，也不會導致生病、失去好感、扣除 XP 或退化。
+- **無負擔陪伴原則（Companionship Without Obligation）：** 這是本專案長期遵循的設計原則：
+  1. **沒有義務（No Obligation）：** 所有互動均為自願，不設每日寵物照顧任務、登入連續紀錄或出席獎勵。
+  2. **沒有懲罰（No Punishment）：** 離開一段時間不會造成數值下降、生病、失去好感、扣除 XP 或退化。
+  3. **自主生活（Autonomous Life）：** 即使沒有使用者操作，黃貓貓仍會睡覺、玩耍、休息及探索。
+  4. **溫柔回應（Gentle Recognition）：** 黃貓貓會溫暖地回應 Max 再次到訪，但不會監控詳細活動，也不會施壓要求 Max 回來。
+  5. **情緒安全（Emotional Safety）：** 不使用使人內疚的對話、痛苦訊息、緊迫提示或缺席通知。
+- 未來新增功能及程式碼審查都必須遵守以上五項原則。
+- 四項可選的照顧指標（飽食度／HP、精力／MP、幸福度及清潔度）為了延續既有存檔而保留；它們不是期限，也不會因 Max 暫時離開而惡化。
+- 經驗值、永久成長階段、Bond Level 及陪伴天數均儲存在瀏覽器本機。既有照顧紀錄及已儲存數值會予以保留。
+- 照顧數值只供虛擬夥伴使用，不代表遊戲角色的即時能力值。
 
-### 🗡️ Adventure quests
-| Daily activities | Weekly activities |
+### 🗡️ 冒險任務
+
+| 每日活動 | 每週活動 |
 | --- | --- |
 | 完成每日活動任務 | 領取周王獎勵 |
 | 領取活動獎勵 | 記得分寶 |
 | 記得喝水 | 完成一條龍 |
 
-Daily tasks reset every day at **08:00** and weekly tasks reset on **Thursday at 08:00** (Asia/Taipei, UTC+8). Progress is saved on the current browser/device.
+每日任務於 **08:00** 重置；每週任務於**星期四 08:00** 重置（Asia/Taipei，UTC+8）。任務進度會儲存在目前使用的瀏覽器／裝置。
 
-### 🎁 Event reward tracker
-Six tracked reward categories:
+### 🎁 活動獎勵追蹤器
 
-| Reward | Unit |
+目前追蹤六種獎勵類別：
+
+| 獎勵 | 單位 |
 | --- | --- |
-| 1.5× EXP coupon · 15 minutes | Coupons |
-| 1.5× EXP coupon · 30 minutes | Coupons |
-| 2× EXP coupon · 15 minutes | Coupons |
-| 2× EXP coupon · 30 minutes | Coupons |
-| Growth potion (暴風成長秘藥) | Items |
-| 30% drop-rate coupon (掉落率 30% 券) | Coupons |
+| 1.5 倍經驗加倍券 · 15 分鐘 | 張數 |
+| 1.5 倍經驗加倍券 · 30 分鐘 | 張數 |
+| 2 倍經驗加倍券 · 15 分鐘 | 張數 |
+| 2 倍經驗加倍券 · 30 分鐘 | 張數 |
+| 暴風成長秘藥 | 道具 |
+| 掉落率 30% 券 | 張數 |
 
-- Select a calendar month and view known reward quantities and total classified EXP-boost duration.
-- View event-specific reward quantities, eligibility, dates, exchange limits and official source links.
-- Monthly totals count explicitly dated rewards; cross-month, conditional and weekly exchange rewards are shown separately rather than double-counted.
-- Unknown quantities and unclassified coupon durations are not silently treated as known zeroes.
-- Only current events appear in the reward-detail cards and announcement board. Ended events are hidden automatically, while historical records remain available for monthly calculations.
-- Official event cards without an announced end date remain visible while listed by the official site.
+- 可選擇月份，查看已知獎勵數量及已分類的經驗加倍總時數。
+- 可查看個別活動的獎勵數量、領取資格、日期、兌換限制及官方來源連結。
+- 每月統計只計算有明確日期的獎勵；跨月、附帶條件及每週兌換獎勵會另外顯示，避免重複計算。
+- 未知數量及尚未分類的加倍券時數，不會被擅自當成已知的零。
+- 獎勵詳細卡片及公告欄只顯示目前仍有效的活動。活動結束後會自動隱藏，但歷史紀錄仍會保留供每月統計使用。
+- 官方活動頁尚未公布結束日期的活動，只要仍列於官方網站，就會繼續顯示。
 
-### 🎨 Responsive dashboard
-- Full-width forest banner.
-- On larger screens, the interactive pet and the quest/reward summary form two equal-height columns.
-- Full-width, multi-column event-detail cards and announcement board below.
-- On smaller screens, panels adapt to the available width.
+### 🎨 響應式儀表板
 
-## Architecture
+- 頁面頂部設有全寬森林橫幅。
+- 較大螢幕會以兩個等高欄位呈現互動寵物，以及任務／獎勵摘要。
+- 下方以全寬多欄卡片顯示活動詳情及公告欄。
+- 小螢幕會依照可用畫面寬度自動調整版面。
+
+## 系統架構
 
 ```mermaid
 flowchart TD
-    A[MapleStar official event listing] --> B[Scheduled GitHub Actions updater]
+    A[楓星官方活動列表] --> B[定時執行的 GitHub Actions 更新器]
     B --> C[events.json]
-    D[Official update reward tables] --> E[Reviewed structured reward records]
+    D[官方更新公告及獎勵表] --> E[人工核對的結構化獎勵紀錄]
     E --> C
-    F[Forwarded Discord announcements and GM Diary] --> G[Read-only Discord bot]
+    F[轉發的 Discord 公告及 GM 日記] --> G[唯讀 Discord Bot]
     G --> H[Cloudflare Worker API]
-    C --> I[GitHub Pages dashboard]
+    C --> I[GitHub Pages 儀表板]
     H --> I
-    I --> J[Browser-local pet and quest state]
+    I --> J[瀏覽器本機寵物及任務狀態]
 ```
 
-| Component | Implementation |
+| 元件 | 使用技術／用途 |
 | --- | --- |
-| Frontend | HTML, CSS and vanilla JavaScript |
-| Hosting and deployment | GitHub Pages and GitHub Actions |
-| Official event catalog | `events.json` |
-| Official listing updater | `update_events.py` (Python standard library) |
-| Discord integration | Read-only announcement ingestion via a separately deployed Cloudflare Worker |
-| Browser persistence | Local storage for pet and checklist state |
-| Timezone | Asia/Taipei (UTC+8) |
+| 前端 | HTML、CSS 及原生 JavaScript |
+| 託管與部署 | GitHub Pages、GitHub Actions |
+| 官方活動目錄 | `events.json` |
+| 官方活動列表更新器 | `update_events.py`（Python 標準函式庫） |
+| Discord 整合 | 透過獨立部署的 Cloudflare Worker，以唯讀方式擷取公告 |
+| 瀏覽器資料保存 | 使用 Local Storage 儲存寵物及清單狀態 |
+| 時區 | Asia/Taipei（UTC+8） |
 
-No paid API is required. GitHub Actions, GitHub Pages, Cloudflare Workers and Discord are subject to their respective free-tier limits and service terms.
+本專案不需要付費 API。GitHub Actions、GitHub Pages、Cloudflare Workers 及 Discord 均受各自的免費方案額度與服務條款限制。
 
-## Data sources and accuracy
+## 資料來源與準確性
 
-- [Official event listing](https://www.tw.maplestar.io/zh-tw/news/events)
-- [Official 17 December update and reward tables](https://maplestar.io/zh-tw/update-1217)
-- Forwarded announcement and GM Diary channels in Discord.
+- [楓星官方活動列表](https://www.tw.maplestar.io/zh-tw/news/events)
+- [官方 12 月 17 日更新公告及獎勵表](https://maplestar.io/zh-tw/update-1217)
+- Discord 中轉發的官方公告及 GM 日記頻道。
 
-The public event listing updater refreshes event metadata, preserves reviewed rewards and detects other update-page links that may need review. The frontend reads the event catalog and the Worker summary/event endpoints, refreshes its monthly view every 15 minutes while visible and supports manual refresh.
+公開活動列表更新器會更新活動中繼資料、保留已核對的獎勵紀錄，並偵測可能需要人工檢查的其他更新公告連結。前端會讀取活動目錄及 Worker 的摘要／活動端點；頁面顯示期間，每 15 分鐘更新一次月份檢視，也支援手動重新整理。
 
-**Important:** Full reward-table interpretation for arbitrary new announcements or image-only rewards is not yet fully automatic. The official reward snapshot has been reviewed for the 17 December 2026 update; new formats and reward changes need verification. Discord reward candidates are displayed separately and are not blindly added to official monthly totals. Actual eligibility, completion, exchange frequency and claim dates determine what an individual player receives.
+**重要說明：** 目前尚未能完全自動解析所有新公告格式或只有圖片的獎勵內容。官方獎勵快照已針對 2026 年 12 月 17 日更新進行核對；遇到新格式或獎勵變更時，仍需要人工驗證。Discord 中的獎勵候選資料會分開顯示，不會未經核對就直接加入官方每月統計。玩家實際可獲得的獎勵，仍取決於個人領取資格、完成狀態、兌換次數及領取日期。
 
-## Run locally
+## 本機執行
 
 ```bash
 git clone https://github.com/loyukling/maplestar-housekeeper.git
@@ -112,57 +115,57 @@ cd maplestar-housekeeper
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). Use a local HTTP server rather than opening `index.html` directly, because the dashboard fetches JSON data.
+開啟 [http://localhost:8000](http://localhost:8000)。請使用本機 HTTP Server，而不是直接開啟 `index.html`，因為儀表板需要讀取 JSON 資料。
 
-## Deployment and maintenance
+## 部署與維護
 
-1. Fork or clone this repository.
-2. In **Settings → Pages → Build and deployment**, select **GitHub Actions**.
-3. In Actions, run **Publish companion**, or push changes to the configured main branch.
-4. Use the scheduled official-event update workflow or run it manually to refresh the catalog.
-5. Review the Actions logs after changes. The official listing may occasionally change layout or become unavailable.
+1. Fork 或 Clone 此 Repository。
+2. 在 **Settings → Pages → Build and deployment** 中選擇 **GitHub Actions**。
+3. 前往 Actions，執行 **Publish companion**，或將變更推送至已設定的 main branch。
+4. 使用定時執行的官方活動更新 Workflow，或手動執行以更新活動目錄。
+5. 每次變更後檢查 Actions 執行紀錄。官方活動列表偶爾可能更改版面，或暫時無法使用。
 
-To maintain reviewed rewards, edit `events.json` using ISO dates (`YYYY-MM-DD`), unique event IDs, official URLs, explicit quantities, claim conditions and month allocations only when supported by the official announcement. Preserve past records for historical statistics.
+維護已核對的獎勵資料時，請編輯 `events.json`，使用 ISO 日期格式（`YYYY-MM-DD`）、唯一活動 ID、官方網址、明確數量、領取條件，以及只有在官方公告有依據時才填寫的月份分配。請保留過往紀錄，以供歷史統計使用。
 
-The deployed Cloudflare Worker is a separate service. A local frontend preview can use the existing public read endpoints; setting up a separate Discord integration requires your own Worker, read-only bot permissions and securely stored credentials.
+已部署的 Cloudflare Worker 是獨立服務。本機前端預覽可以使用現有的公開唯讀端點；若要自行設定 Discord 整合，則需要建立自己的 Worker、設定唯讀 Bot 權限，並安全保存憑證。
 
-## Privacy and security
+## 隱私與安全
 
-- No Discord bot token, Cloudflare credential or private key belongs in this public repository or frontend code.
-- Discord access is intended for read-only announcement collection; do not grant administrator permissions or use a personal Discord account token.
-- The browser-local pet and checklist state are not synchronized across devices or tied to a real MapleStar account.
-- This public site stores no game login credentials and does not automate gameplay or claim rewards.
-- The optional NFC tag only needs the public HTTPS URL. Test it on the target phone before locking the tag.
+- Discord Bot Token、Cloudflare 憑證或私密金鑰不得放入公開 Repository 或前端程式碼。
+- Discord 存取用途應限於唯讀公告收集；不要授予管理員權限，也不要使用個人 Discord 帳戶 Token。
+- 瀏覽器本機的寵物及任務狀態不會跨裝置同步，也不會連結至真實 MapleStar 遊戲帳戶。
+- 此公開網站不會儲存遊戲登入憑證，也不會自動操作遊戲或代替玩家領取獎勵。
+- NFC Tag 只需要寫入公開 HTTPS 網址。正式鎖定 Tag 前，請先在目標手機上測試。
 
-## Project structure
+## 專案結構
 
 ```text
 maplestar-housekeeper/
-├── index.html          # Dashboard layout and reward display
-├── style.css           # Theme, pet design and responsive styling
-├── script.js           # Pet, quests and active announcement board
-├── events.json         # Official event catalog and reviewed rewards
-├── update_events.py    # Public event listing refresh
-├── assets/             # Images and visual assets
-└── .github/workflows/  # Scheduled updates and Pages deployment
+├── index.html          # 儀表板版面及獎勵顯示
+├── style.css           # 主題、寵物外觀及響應式樣式
+├── script.js           # 寵物、任務及有效公告欄邏輯
+├── events.json         # 官方活動目錄及已核對獎勵
+├── update_events.py    # 公開活動列表更新程式
+├── assets/             # 圖片及視覺素材
+└── .github/workflows/  # 定時更新及 Pages 部署流程
 ```
 
-## Development status
+## 開發狀態
 
-| Area | Status |
+| 項目 | 狀態 |
 | --- | --- |
-| GitHub Pages deployment | Operational |
-| Cloudflare Worker / Discord integration | Connected; depends on available announcement content |
-| Official event catalog and current-event filtering | Implemented |
-| Reviewed six-category reward dashboard | Implemented |
-| Virtual pet and local quest tracking | Implemented |
-| Companion autonomy, ambient scenes and no-penalty care | Implemented |
-| Local companion memory and scrapbook recap | Implemented |
-| Responsive Valentine's Edition interface | Implemented |
-| Automatic parsing of all new reward-table formats and images | In progress |
+| GitHub Pages 部署 | 正常運作 |
+| Cloudflare Worker／Discord 整合 | 已連線；取決於可取得的公告內容 |
+| 官方活動目錄及目前活動篩選 | 已實作 |
+| 六類已核對獎勵儀表板 | 已實作 |
+| 虛擬寵物及本機任務追蹤 | 已實作 |
+| 夥伴自主行為、環境場景及不懲罰式照顧 | 已實作 |
+| 本機陪伴記憶及回憶摘要 | 已實作 |
+| 情人節特別版響應式介面 | 已實作 |
+| 自動解析所有新獎勵表格式及圖片 | 開發中 |
 
-**Last documentation update:** 29 December 2026
+**最後文件更新日期：** 2026 年 12 月 29 日
 
-## Disclaimer
+## 免責聲明
 
-This is an independent personal fan project, not an official MapleStar or Nexon service. Official announcements take precedence over the dashboard. Game-related names and assets belong to their respective rights holders; publish or redistribute artwork only with appropriate permission.
+本專案為獨立個人粉絲作品，並非 MapleStar 或 Nexon 官方服務。所有資訊以官方公告為準。遊戲相關名稱及素材均屬其各自權利人所有；未經適當授權，請勿公開發布或重新散布相關美術素材。
