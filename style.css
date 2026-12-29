@@ -202,3 +202,104 @@
  main{padding:10px}
  section,.banner{padding:13px;margin:9px 0}
 }
+
+/* Living Background v1 — slow, layered woodland ambience */
+/* Keep the illustration and pet layout unchanged; animate only decorative scenery. */
+.pet-landscape{isolation:isolate}
+.pet-landscape .land-cloud{
+  left:-29%;
+  z-index:2;
+  animation:woodland-cloud-cross 54s linear infinite;
+  will-change:transform;
+}
+.pet-landscape .cloud-b{
+  left:-29%;
+  top:27%;
+  animation-duration:72s;
+  animation-delay:-31s;
+}
+.pet-landscape .land-sun{
+  z-index:1;
+  transform-origin:50% 50%;
+  animation:woodland-sun-breathe 6.5s ease-in-out infinite;
+}
+.pet-landscape .land-tree{
+  transform-origin:50% 100%;
+  animation:woodland-tree-sway 8.5s ease-in-out infinite;
+}
+.pet-landscape .tree-b{animation-delay:-3.2s;animation-duration:10s}
+.pet-landscape .tree-c{animation-delay:-5.1s;animation-duration:9.2s}
+.pet-landscape .land-flower{
+  transform-origin:50% 100%;
+  animation:woodland-flower-sway 5.8s ease-in-out infinite;
+}
+.pet-landscape .flower-b{animation-delay:-2.1s;animation-duration:6.6s}
+.pet-landscape .flower-c{animation-delay:-3.7s;animation-duration:5.1s}
+.pet-landscape .pet-spark{
+  animation:woodland-sparkle 4.2s ease-in-out infinite;
+}
+.pet-landscape .spark-two{animation-delay:-2.2s}
+
+/* A quiet crescent replaces the sun after local sunset. */
+.pet-landscape::after{
+  content:"";
+  display:none;
+  position:absolute;
+  z-index:2;
+  top:9%;
+  right:18%;
+  color:#fff4c9;
+  font-family:Georgia,serif;
+  font-size:clamp(42px,9vw,76px);
+  line-height:1;
+  text-shadow:0 0 9px #fff1b2aa,0 0 22px #fff1b255;
+  pointer-events:none;
+  animation:woodland-moon-drift 7.5s ease-in-out infinite;
+}
+.pet-stage[data-time="night"] .pet-landscape .land-sun{opacity:0;visibility:hidden}
+.pet-stage[data-time="night"] .pet-landscape::after{content:"☾";display:block}
+.pet-stage[data-time="night"] .pet-landscape .land-cloud{opacity:.58}
+.pet-stage[data-time="night"] .pet-landscape .land-cloud.cloud-b{opacity:.42}
+
+@keyframes woodland-cloud-cross{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(145vw,3px,0)}
+}
+@keyframes woodland-sun-breathe{
+  0%,100%{rotate:-1deg;scale:1;filter:brightness(1);box-shadow:0 0 0 8px #f9f8cf44,0 0 14px #fff4b866}
+  50%{rotate:1.2deg;scale:1.035;filter:brightness(1.07);box-shadow:0 0 0 13px #f9f8cf35,0 0 25px #fff4b899}
+}
+@keyframes woodland-moon-drift{
+  0%,100%{transform:translate3d(0,0,0) rotate(-2deg);opacity:.86}
+  50%{transform:translate3d(0,-4px,0) rotate(2deg);opacity:1}
+}
+@keyframes woodland-tree-sway{
+  0%,100%{rotate:-1.2deg}
+  50%{rotate:1.4deg}
+}
+@keyframes woodland-flower-sway{
+  0%,100%{rotate:-3deg}
+  50%{rotate:4deg}
+}
+@keyframes woodland-sparkle{
+  0%,100%{opacity:.38;scale:.88}
+  50%{opacity:1;scale:1.12}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .pet-landscape .land-cloud,
+  .pet-landscape .land-sun,
+  .pet-landscape .land-tree,
+  .pet-landscape .land-flower,
+  .pet-landscape .pet-spark,
+  .pet-landscape::after{
+    animation:none!important;
+    transition:none!important;
+  }
+  .pet-landscape .land-cloud{transform:none!important}
+  .pet-landscape .land-sun,
+  .pet-landscape .land-tree,
+  .pet-landscape .land-flower,
+  .pet-landscape .pet-spark{rotate:none!important;scale:1!important}
+}
+
