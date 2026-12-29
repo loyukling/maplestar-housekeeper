@@ -34,3 +34,9 @@
 .pet-meters{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 15px}.pet-stat-label{font-size:12px}.pet-stat-label b{font-weight:600}.pet-stat-label span{font-size:11px;font-variant-numeric:tabular-nums}.pet-stat progress{height:9px;margin-top:5px;background:#ece8dc}.pet-stat progress::-webkit-progress-bar{background:#ece8dc}#hp{--stat:#e9a45c}#mp{--stat:#82a7d8}#happy{--stat:#df91a6}#hygiene{--stat:#73bfa9}
 .pet-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0 8px}.pet-actions button{background:#fffdf5;color:#604c38;padding:10px 3px;border-radius:15px;box-shadow:0 3px 0 #c7bba0;border:1px solid #e9e1cd;min-height:77px;gap:4px}.pet-actions button:hover{background:#fff2cd}.pet-actions button>span{font-size:27px}.pet-actions b{font-size:14px}.pet-actions small{color:#826d52;font-size:10px}.pet-note{color:#826d52;font-size:10px;margin:11px 0 3px}
 @media(max-width:380px){.pet-stage{aspect-ratio:1.2;min-height:228px}.pet-character{scale:1.05}.pet-meters{gap:10px}.pet-stat-label{font-size:11px}.pet-body{padding:10px 7px 12px}.pet-actions{gap:5px}.pet-actions b{font-size:12px}.pet-actions small{font-size:9px}.pet-actions button{padding:8px 2px}.pet-pat{bottom:12%}.pet-day,.pet-mood{font-size:10px}}
+
+/* 黃貓貓撒嬌抱抱性格 */
+.pet-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pet-stage[data-action="hug"] .pet-character{animation:cat-hop .38s ease-in-out 3}
+.pet-stage[data-action="hug"] .cat-eye{height:3px;top:45px;animation:none;border-radius:8px}
+@media(max-width:380px){.pet-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
