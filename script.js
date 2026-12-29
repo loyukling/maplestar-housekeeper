@@ -5,11 +5,11 @@ const ordinal=s=>Date.parse(s+'T00:00:00Z')/86400000;
 // Virtual pet: local-only, backwards-compatible care state.
 const PET_KEY='maplestar-virtual-pet-v1', HOUR=3600000;
 const clamp=n=>Math.max(0,Math.min(100,n));
-const initialPet=now=>({hp:80,mp:80,happy:85,hygiene:90,xp:0,startedAt:now,updatedAt:now});
+const initialPet=now=>({hp:80,mp:80,happy:85,hygiene:90,xp:0,startedAt:now,updatedAt:now,lastFedAt:now,teaReminderShownFor:0});
 function validPet(raw,now){
  if(!raw||!['hp','mp','happy','updatedAt'].every(k=>Number.isFinite(raw[k])))return initialPet(now);
  const updatedAt=Math.min(now,Math.max(0,raw.updatedAt));
- return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp:Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0,startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt};
+ return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp:Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0,startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt,lastFedAt:Number.isFinite(raw.lastFedAt)?Math.min(now,Math.max(0,raw.lastFedAt)):now,teaReminderShownFor:Number.isFinite(raw.teaReminderShownFor)?raw.teaReminderShownFor:0};
 }
 function advancePet(raw,now){const p=validPet(raw,now),hours=Math.min(12,Math.max(0,(now-p.updatedAt)/HOUR)); const decay=(v,r)=>Math.max(Math.min(v,30),v-hours*r);return {...p,hp:decay(p.hp,2),mp:decay(p.mp,1.5),happy:decay(p.happy,1.25),hygiene:decay(p.hygiene,1.2),updatedAt:now};}
 // Growth is permanent and derived from the existing +5 XP per effective care action.
@@ -38,7 +38,7 @@ function renderGrowth(p){
 }
 function petAction(raw,action,now){const p=advancePet(raw,now);let message='',effect='',applied=true;
  switch(action){
- case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
+ case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);p.lastFedAt=now;p.teaReminderShownFor=0;message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
  case 'play':if(p.mp<15||p.hp<20){message='羅貓貓先陪我休息一下嘛……充飽電再一起玩！♡';effect='💤';applied=false;break;}p.mp=clamp(p.mp-15);p.hp=clamp(p.hp-5);p.hygiene=clamp(p.hygiene-5);p.happy=clamp(p.happy+18);message='耶！最喜歡跟羅貓貓玩了！玩完也要靠著你，不可以跑太遠喔～♡';effect='🧶';break;
  case 'pat':applied=p.happy<99.5;p.happy=clamp(p.happy+12);message='呼嚕嚕……就是這個摸摸！羅貓貓的手手最溫柔了，再摸摸頭、摸摸下巴嘛～我還沒摸夠呢♡';effect='♡';break;
  case 'clean':applied=p.hygiene<99.5;p.hygiene=clamp(p.hygiene+24);message=applied?'洗香香之後，第一件事就是跑來找羅貓貓討抱抱！香香的我可以黏著你了嗎？♡':'我已經香噴噴了！快來抱抱我嘛，我想窩在羅貓貓懷裡～♡';effect='🫧';break;
@@ -56,9 +56,9 @@ function readPet(){try{const raw=localStorage.getItem(PET_KEY);return raw?validP
 function savePet(){try{localStorage.setItem(PET_KEY,JSON.stringify(petState));petStorage=true;}catch{petStorage=false;} $('pet-save-note').textContent=petStorage?'照顧狀態儲存在此裝置 · 不影響遊戲內數值':'此瀏覽器無法儲存，狀態僅保留於此頁。';}
 function moodOf(p){return p.hp<45?'肚子餓了':p.mp<30?'有點累':p.hygiene<45?'想洗澡':p.happy<45?'想要摸摸':p.happy>=85?'超開心':'心情不錯';}
 function renderPet(){renderGrowth(petState);for(const [id,value] of [['hp',petState.hp],['mp',petState.mp],['happy',petState.happy],['hygiene',petState.hygiene]]){const n=Math.round(value);$(id).value=value;$(id+'text').textContent=n+'%';}$('pet-day').textContent='陪伴第 '+togetherDays(petState.startedAt,Date.now())+' 天';$('pet-level').textContent='Lv. '+(1+Math.floor(petState.xp/100))+' · '+petState.xp%100+'/100 XP';$('pet-mood').textContent=moodOf(petState);$('pet-play').disabled=petState.mp<15||petState.hp<20;$('pet-play').title=$('pet-play').disabled?'先餵食或休息，恢復體力後再玩':'玩耍消耗 15 MP、5 HP、5 清潔度，增加 18 心情';$('pet-stage').dataset.mood=petState.mp<30?'tired':petState.happy>=85?'happy':'normal';}
-function refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();}
+function checkTeaTimeReminder(){const now=Date.now();if(now-petState.lastFedAt<48*HOUR||petState.teaReminderShownFor===petState.lastFedAt)return;petState.teaReminderShownFor=petState.lastFedAt;lastPetInteractionAt=now;$('dialogue').textContent='羅貓貓……你已經好久沒有餵我了耶！黃貓貓肚肚空空，想跟你一起去喝茶姬嘛！帶我去嘛，好不好？♡';savePet();}\nfunction refreshPet(){const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;petState=advancePet(petState,Date.now());renderPet();savePet();checkTeaTimeReminder();}
 function interactPet(action){lastPetInteractionAt=Date.now();const saved=readPet();if(saved&&saved.updatedAt>=petState.updatedAt)petState=saved;const r=petAction(petState,action,Date.now());petState=r.state;renderPet();savePet();$('dialogue').textContent=r.message;const stage=$('pet-stage');stage.dataset.action='idle';void stage.offsetWidth;stage.dataset.action=action;$('pet-effect').textContent=r.effect;clearTimeout(petAnimation);petAnimation=setTimeout(()=>{stage.dataset.action='idle';$('pet-effect').textContent='';},1300);}
-petState=advancePet(readPet()||petState,Date.now());renderPet();savePet();
+petState=advancePet(readPet()||petState,Date.now());renderPet();savePet();checkTeaTimeReminder();
 for(const action of ['feed','play','pat','clean','rest','hug'])$('pet-'+action).addEventListener('click',()=>interactPet(action));
 setInterval(refreshPet,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPet();});
 setInterval(()=>{if(document.hidden||Date.now()-lastPetInteractionAt<45000)return;const line=idleAffectionLines[idleAffectionIndex++%idleAffectionLines.length];$('dialogue').textContent=line;lastPetInteractionAt=Date.now();},45000);window.addEventListener('storage',e=>{if(e.key===PET_KEY&&e.newValue){try{const incoming=validPet(JSON.parse(e.newValue),Date.now());if(incoming.updatedAt>=petState.updatedAt){petState=advancePet(incoming,Date.now());renderPet();}}catch{}}});
