@@ -54,6 +54,75 @@ function renderGrowth(p){
  if(bondProgress){bondProgress.max=bond.max;bondProgress.value=bond.progress;}
  if(bondNext)bondNext.textContent=bond.unlocked?'再照顧 '+(bond.next-g.count)+' 次，升級至 Bond Lv. '+(bond.level+1):'達到 240 次照顧，解鎖陪伴等級';
 }
+// Each care action has a small dialogue pool. Avoid repeating the same line for the same action twice in a row.
+const CARE_DIALOGUES=Object.freeze({
+ feed:[
+  '咕嚕咕嚕～這口魚魚好好吃！羅貓貓也要一起吃點心嗎？♡',
+  '謝謝你準備的小魚！黃貓貓把最後一口也吃得乾乾淨淨。',
+  '吃飽了，現在有力氣陪你曬太陽啦！',
+  '喵～今天的飯飯有幸福的味道。可以再陪我坐一會兒嗎？',
+  '小魚收到了！黃貓貓滿足地舔舔嘴巴，尾巴開心地晃了晃。'
+ ],
+ feedFull:[
+  '肚肚已經圓滾滾了！先陪我消化一下嘛～',
+  '暫時吃不下啦……不過你的陪伴我還是照單全收！♡',
+  '呼～真的飽了。讓我靠在你旁邊休息一下。',
+  '再吃下去就要變成圓球貓了！先摸摸頭就好。'
+ ],
+ play:[
+  '抓到了！這次的小球是我的戰利品，送給你看一下！🧶',
+  '再丟一次嘛！黃貓貓還有好多力氣想跟你玩。',
+  '嘿嘿，這次我跑得超快吧？快稱讚我！',
+  '玩到尾巴都翹起來了～和你一起最有趣。',
+  '小球滾到花叢旁邊了！我們一起去找找看？'
+ ],
+ clean:[
+  '泡泡好多呀～洗完香香的，想要第一個給你聞聞！🫧',
+  '洗澡時間完成！黃貓貓甩甩耳朵，變成蓬鬆小雲朵。',
+  '暖暖的水好舒服……下次也一起慢慢洗，好不好？',
+  '香噴噴報到！現在最適合窩在柔軟的小毯子裡。',
+  '把小爪爪也洗乾淨了！可以領取一個抱抱嗎？'
+ ],
+ rest:[
+  '眼皮有點重了……讓我在你旁邊睡個香香的午覺。💤',
+  '充電中……夢裡也要記得和你一起去森林散步。',
+  '呼……睡醒之後，又是精神滿滿的小貓咪！',
+  '今天先休息一下吧。你也要記得讓自己放鬆喔。',
+  '找到最舒服的姿勢了！這個位置要留給你。'
+ ],
+ hug:[
+  '唔……被你抱住就覺得整個世界都軟綿綿的。♡',
+  '再抱五秒……不對，再多五秒嘛！',
+  '黃貓貓把臉埋進你的懷裡，偷偷發出呼嚕聲。',
+  '這個抱抱我收藏起來了！下次還可以再換一個嗎？',
+  '好溫暖呀。今天也謝謝你來陪我。'
+ ],
+ belly:[
+  '欸！肚肚不是給人隨便摸的啦……咳，只准你摸一下。',
+  '才、才沒有很享受喔！只是剛好呼嚕聲停不下來。',
+  '手手先等一下！讓我做好心理準備……好啦。',
+  '這裡有點癢啦！黃貓貓扭了扭身體，還是沒有躲開。',
+  '哼，今天心情好，特別批准你摸摸肚肚。♡',
+  '……再摸一下就好。只有一下下！'
+ ],
+ pat:[
+  '呼嚕嚕～這個摸摸位置剛剛好！',
+  '黃貓貓把頭湊近你的手，主動討一點溫柔。',
+  '耳朵也想被摸摸……對，就是這裡！',
+  '被摸摸之後，心情像曬過太陽一樣暖暖的。',
+  '再摸一下嘛，我還沒有呼嚕夠呢！♡'
+ ]
+});
+const lastCareDialogue=Object.create(null);
+function variedCareDialogue(action){
+ const options=CARE_DIALOGUES[action]||CARE_DIALOGUES.pat;
+ const pool=action==='feed'&&petState.hp>=99.5?CARE_DIALOGUES.feedFull:options;
+ const previous=lastCareDialogue[action];
+ const choices=pool.filter(line=>line!==previous);
+ const line=(choices.length?choices:pool)[Math.floor(Math.random()*(choices.length||pool.length))];
+ lastCareDialogue[action]=line;
+ return line;
+}
 function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=growthOf(p).index,beforeBond=bondOf(careCount(p)).level;const isCareAction=['feed','play','pat','clean','rest','hug'].includes(action);if(isCareAction)p.careCount=careCount(p)+1;let message='',effect='',applied=true;
  switch(action){
  case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);p.lastFedAt=now;p.teaReminderShownFor=0;message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
@@ -64,7 +133,7 @@ function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=grow
  case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'羅貓貓陪我睡一下嘛……我要靠著你睡，醒來第一個還要討摸摸！':'睡飽飽了！我又有精神黏著羅貓貓了，先討一個抱抱充電♡';effect='💤';break;
  case 'hug':applied=p.happy<99.5;p.happy=clamp(p.happy+16);message='呀——羅貓貓抱抱！我要把臉埋進你懷裡呼嚕呼嚕……再抱久一點嘛，我最喜歡黏著你了♡';effect='🫂';break;
  default:applied=false;message='今天也一起冒險吧！♡';
- }if(applied){const level=Math.floor(p.xp/100);p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';}const growth=growthOf(p),bond=bondOf(growth.count);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}if(bond.level>beforeBond){message+=' · 陪伴升級：Bond Lv. '+bond.level+'！♡';effect='✧';}return {state:p,message,effect,applied};
+ }if(['feed','play','clean','rest','hug','belly','pat'].includes(action)){message=variedCareDialogue(action);}if(applied){const level=Math.floor(p.xp/100);p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';}const growth=growthOf(p),bond=bondOf(growth.count);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}if(bond.level>beforeBond){message+=' · 陪伴升級：Bond Lv. '+bond.level+'！♡';effect='✧';}return {state:p,message,effect,applied};
 }
 const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
