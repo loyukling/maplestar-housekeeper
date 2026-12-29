@@ -18,6 +18,7 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 - When the player is idle, 黃貓貓 occasionally asks for attention with rotating affectionate dialogue; prompts pause while the player is interacting.
 - Dedicated **摸摸** and **抱抱** interactions have distinct affectionate responses; 抱抱 raises happiness and plays the cuddle animation.
 - Feeding, play, bathing and resting each use warm, clingy responses that reinforce 黃貓貓's attachment to 羅貓貓.
+- If 黃貓貓 has not been fed for **48 hours**, it asks 羅貓貓 to go drink 茶姬 together. The reminder appears once per overdue feeding period and resets after a successful feed. Existing browser saves without a feeding timestamp begin their 48-hour countdown when this version is first loaded.
 - Four care indicators: fullness (HP), energy (MP), happiness and hygiene.
 - Experience, levels and companionship days are stored locally in the browser.
 - Permanent growth stages unlock at 0, 20, 60, 120 and 240 effective care actions. Existing XP is carried forward (5 XP per effective action), and each stage changes the cat's bow colour. Growth never regresses with inactivity.
