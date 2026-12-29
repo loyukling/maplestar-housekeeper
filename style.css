@@ -309,7 +309,7 @@
 
  
 /* Mobile-first layout hardening: keep every dashboard section reachable on phones. */
-@media(max-width:759px){
+@media(max-width:819px){
   html,body{width:100%;min-width:0;overflow-x:hidden}
   main{
     display:flex!important;
