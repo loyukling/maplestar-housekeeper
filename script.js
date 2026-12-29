@@ -5,14 +5,14 @@ const ordinal=s=>Date.parse(s+'T00:00:00Z')/86400000;
 // Virtual pet: local-only, backwards-compatible care state.
 const PET_KEY='maplestar-virtual-pet-v1', HOUR=3600000;
 const clamp=n=>Math.max(0,Math.min(100,n));
-const initialPet=now=>({hp:80,mp:80,happy:85,hygiene:90,xp:0,startedAt:now,updatedAt:now,lastFedAt:now,teaReminderShownFor:0});
+const initialPet=now=>({hp:80,mp:80,happy:85,hygiene:90,xp:0,careCount:0,startedAt:now,updatedAt:now,lastFedAt:now,teaReminderShownFor:0});
 function validPet(raw,now){
  if(!raw||!['hp','mp','happy','updatedAt'].every(k=>Number.isFinite(raw[k])))return initialPet(now);
  const updatedAt=Math.min(now,Math.max(0,raw.updatedAt));
- return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp:Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0,startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt,lastFedAt:Number.isFinite(raw.lastFedAt)?Math.min(now,Math.max(0,raw.lastFedAt)):now,teaReminderShownFor:Number.isFinite(raw.teaReminderShownFor)?raw.teaReminderShownFor:0};
+ const xp=Number.isSafeInteger(raw.xp)&&raw.xp>=0?Math.min(raw.xp,100000000):0;\n return {hp:clamp(raw.hp),mp:clamp(raw.mp),happy:clamp(raw.happy),hygiene:Number.isFinite(raw.hygiene)?clamp(raw.hygiene):90,xp,careCount:Number.isSafeInteger(raw.careCount)&&raw.careCount>=0?Math.min(raw.careCount,100000000):Math.floor(xp/5),startedAt:Number.isFinite(raw.startedAt)?Math.min(now,Math.max(0,raw.startedAt)):now,updatedAt,lastFedAt:Number.isFinite(raw.lastFedAt)?Math.min(now,Math.max(0,raw.lastFedAt)):now,teaReminderShownFor:Number.isFinite(raw.teaReminderShownFor)?raw.teaReminderShownFor:0};
 }
 function advancePet(raw,now){const p=validPet(raw,now),hours=Math.min(12,Math.max(0,(now-p.updatedAt)/HOUR)); const decay=(v,r)=>Math.max(Math.min(v,30),v-hours*r);return {...p,hp:decay(p.hp,2),mp:decay(p.mp,1.5),happy:decay(p.happy,1.25),hygiene:decay(p.hygiene,1.2),updatedAt:now};}
-// Growth is permanent and derived from the existing +5 XP per effective care action.
+// Growth is permanent and derived from every care interaction; XP remains a separate effective-action reward.
 const GROWTH_STAGES=Object.freeze([
  {min:0,name:'幼幼貓',key:'kitten',icon:'♡'},
  {min:20,name:'好奇小貓',key:'curious',icon:'✿'},
@@ -20,7 +20,7 @@ const GROWTH_STAGES=Object.freeze([
  {min:120,name:'守護貓',key:'guardian',icon:'✦'},
  {min:240,name:'星光伴侶',key:'starlight',icon:'★'}
 ]);
-const careCount=p=>Math.floor(p.xp/5);
+const careCount=p=>Number.isSafeInteger(p.careCount)&&p.careCount>=0?p.careCount:Math.floor(p.xp/5);
 function growthOf(p){
  const count=careCount(p);let index=0;
  while(index+1<GROWTH_STAGES.length&&count>=GROWTH_STAGES[index+1].min)index++;
@@ -36,7 +36,7 @@ function renderGrowth(p){
  $('pet-growth-next').textContent=g.next?'再照顧 '+(g.next.min-g.count)+' 次，解鎖 '+g.next.name:'已解鎖全部成長階段 ♡';
  $('pet-stage').dataset.growth=g.stage.key;
 }
-function petAction(raw,action,now){const p=advancePet(raw,now);let message='',effect='',applied=true;
+function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=growthOf(p).index;const isCareAction=['feed','play','pat','clean','rest','hug'].includes(action);if(isCareAction)p.careCount=careCount(p)+1;let message='',effect='',applied=true;
  switch(action){
  case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);p.lastFedAt=now;p.teaReminderShownFor=0;message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
  case 'play':if(p.mp<15||p.hp<20){message='羅貓貓先陪我休息一下嘛……充飽電再一起玩！♡';effect='💤';applied=false;break;}p.mp=clamp(p.mp-15);p.hp=clamp(p.hp-5);p.hygiene=clamp(p.hygiene-5);p.happy=clamp(p.happy+18);message='耶！最喜歡跟羅貓貓玩了！玩完也要靠著你，不可以跑太遠喔～♡';effect='🧶';break;
@@ -45,7 +45,7 @@ function petAction(raw,action,now){const p=advancePet(raw,now);let message='',ef
  case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'羅貓貓陪我睡一下嘛……我要靠著你睡，醒來第一個還要討摸摸！':'睡飽飽了！我又有精神黏著羅貓貓了，先討一個抱抱充電♡';effect='💤';break;
  case 'hug':applied=p.happy<99.5;p.happy=clamp(p.happy+16);message='呀——羅貓貓抱抱！我要把臉埋進你懷裡呼嚕呼嚕……再抱久一點嘛，我最喜歡黏著你了♡';effect='🫂';break;
  default:applied=false;message='今天也一起冒險吧！♡';
- }if(applied){const level=Math.floor(p.xp/100),beforeGrowth=growthOf(p).index;p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';const growth=growthOf(p);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}}return {state:p,message,effect,applied};
+ }if(applied){const level=Math.floor(p.xp/100);p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';}const growth=growthOf(p);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}return {state:p,message,effect,applied};
 }
 const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
