@@ -21,7 +21,7 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 - If 黃貓貓 has not been fed for **48 hours**, it asks 羅貓貓 to go drink 茶姬 together. The reminder appears once per overdue feeding period and resets after a successful feed. Existing browser saves without a feeding timestamp begin their 48-hour countdown when this version is first loaded.
 - Four care indicators: fullness (HP), energy (MP), happiness and hygiene.
 - Experience, levels and companionship days are stored locally in the browser.
-- Permanent growth stages unlock at 0, 20, 60, 120 and 240 effective care actions. Existing XP is carried forward (5 XP per effective action), and each stage changes the cat's bow colour. Growth never regresses with inactivity.
+- Permanent growth stages unlock at 0, 20, 60, 120 and 240 total care interactions. Every feed, play, pat, clean, rest and hug interaction counts, including attempts made when a care meter is already full or an action cannot be completed; XP remains a separate reward and is granted only for effective care actions. Existing saved care history is preserved: older saves initialize the cumulative counter from their recorded XP (5 XP per effective action), while newer saves retain the independent lifetime care counter. Each stage changes the cat's bow colour, and growth never regresses with inactivity.
 - Care values are for the virtual companion only, not live game character statistics.
 
 ### 🗡️ Adventure quests
