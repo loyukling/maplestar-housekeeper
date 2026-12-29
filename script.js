@@ -228,6 +228,25 @@ function loadQuestState(state,period){state.period=period;state.key=(state===dai
 function refreshQuestPeriods(){const today=questDate(),weeklyStart=weekStart();if(dailyState.period!==today)loadQuestState(dailyState,today);if(weeklyState.period!==weeklyStart)loadQuestState(weeklyState,weeklyStart);}
 refreshQuestPeriods();setInterval(refreshQuestPeriods,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQuestPeriods();});
 window.addEventListener('storage',e=>{for(const state of [dailyState,weeklyState]){if(e.key===state.key){const incoming=readQuestState(state.key,state.items.length);if(incoming){state.done=incoming;renderQuestState(state);}}}});
+const TAIWAN_HOLIDAYS=[{"name":"中華民國開國紀念日","start":"2027-01-01","end":"2027-01-03","days":3},{"name":"除夕及春節","start":"2027-02-04","end":"2027-02-10","days":7,"note":"農曆初一、初二逢週末，2/9、2/10 補假。"},{"name":"和平紀念日","start":"2027-02-27","end":"2027-03-01","days":3,"note":"2/28 適逢星期日，3/1 補假。"},{"name":"兒童節及清明節","start":"2027-04-03","end":"2027-04-06","days":4,"note":"兒童節 4/4 適逢星期日，4/6 補假。"},{"name":"勞動節","start":"2027-04-30","end":"2027-05-02","days":3,"note":"5/1 適逢星期六，4/30 補假。"},{"name":"國慶日","start":"2027-10-09","end":"2027-10-11","days":3,"note":"10/10 適逢星期日，10/11 補假。"},{"name":"臺灣光復暨金門古寧頭大捷紀念日","start":"2027-10-23","end":"2027-10-25","days":3},{"name":"行憲紀念日","start":"2027-12-24","end":"2027-12-26","days":3,"note":"12/25 適逢星期六，12/24 補假。"},{"name":"2028 元旦補假","start":"2027-12-31","end":"2028-01-02","days":3,"note":"117 年元旦適逢星期六，於 2027/12/31 補假。"}];
+function renderTaiwanHolidays(){
+ const root=$('taiwan-holiday-list');if(!root)return;
+ const fmt=new Intl.DateTimeFormat('zh-TW',{timeZone:zone,month:'numeric',day:'numeric'});
+ const weekday=new Intl.DateTimeFormat('zh-TW',{timeZone:zone,weekday:'short'});
+ root.replaceChildren();
+ for(const h of TAIWAN_HOLIDAYS){
+  const start=new Date(h.start+'T12:00:00+08:00'),end=new Date(h.end+'T12:00:00+08:00');
+  const card=document.createElement('article');card.className='holiday-item';
+  const dates=document.createElement('div');dates.className='holiday-dates';
+  const range=h.start===h.end?fmt.format(start):fmt.format(start)+' – '+fmt.format(end);
+  dates.append(el('strong',range),el('small',weekday.format(start)+' 起 · '+h.days+' 天'));
+  const details=document.createElement('div');details.className='holiday-details';
+  details.append(el('b',h.name));
+  if(h.note)details.append(el('small',h.note));
+  card.append(dates,details);root.append(card);
+ }
+}
+renderTaiwanHolidays();
 let data;function el(tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x;}
 function activeBoardEvent(e,today,clock){
  if(e.kind&&e.kind!=='official_event')return false;
