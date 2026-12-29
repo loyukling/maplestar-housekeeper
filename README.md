@@ -22,7 +22,13 @@ A personal MapleStar adventure companion built for Max, combining an interactive
 - **Gentle dialogue:** occasional ambient observations replace repeated requests for attention. The companion does not ask Max to return, express distress about absence or send notifications.
 - **Local companion memory:** the browser remembers the first meeting date, celebrates its anniversary, tracks interaction preferences and keeps up to eight recent interaction moments. The interface shows shared days, the most frequent interaction and a short memory recap. This data stays in browser local storage and is not sent to a server.
 - **No-penalty care:** HP, MP, happiness and hygiene do not decay with elapsed or offline time. The 48-hour feeding reminder has been removed. Missing a day, week or longer never causes illness, loss of affection, XP deductions or regression.
-- **Companionship Without Obligation:** No Obligation, No Punishment, Autonomous Life, Gentle Recognition and Emotional Safety are product-level design constraints for future features and code reviews.
+- **Companionship Without Obligation:** this is the product's permanent design contract:
+  1. **No Obligation:** every interaction is optional; no daily pet-care task, login streak or attendance reward.
+  2. **No Punishment:** absence never causes decay, illness, lost affection, lost XP or regression.
+  3. **Autonomous Life:** 黃貓貓 continues to sleep, play, relax and explore without user input.
+  4. **Gentle Recognition:** it recognises a return with a warm reaction, but never monitors detailed activity or pressures Max to return.
+  5. **Emotional Safety:** no guilt-based dialogue, distress messages, urgency prompts or absence notifications.
+- Future features and code reviews must preserve all five principles.
 - Four optional care indicators (fullness/HP, energy/MP, happiness and hygiene) remain for continuity with existing saves; they are not deadlines and do not deteriorate while Max is away.
 - Experience, permanent growth stages, Bond Level and companionship days remain browser-local. Existing care history and saved values are preserved.
 - Care values are for the virtual companion only, not live game character statistics.
