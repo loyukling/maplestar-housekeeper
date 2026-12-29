@@ -87,6 +87,8 @@ function setAutonomousState(state){
   return;
  }
  stage.dataset.autonomous=state;
+ const ambientStories={sleeping:'在小屋睡了一場好夢',exploring:'森林探險：帶回一片漂亮葉子',playing:'自己追逐小球',relaxing:'在窗邊曬太陽',affectionate:'靠過來蹭蹭手手'};
+ if(ambientStories[state]){companionMemory.scrapbook.push({at:Date.now(),label:ambientStories[state]});companionMemory.scrapbook=companionMemory.scrapbook.slice(-8);try{localStorage.setItem(MEMORY_KEY,JSON.stringify(companionMemory));}catch{}renderCompanionMemory();}
  if(state==='sleeping')$('dialogue').textContent='黃貓貓在軟軟的墊子上睡著了。這裡很安心，做個好夢吧……💤';
  if(state==='exploring')$('dialogue').textContent='黃貓貓去森林散步，發現一片漂亮的葉子，正慢慢帶回小屋。🐾';
  if(state==='playing')$('dialogue').textContent='黃貓貓正在追逐自己的小球，玩得不亦樂乎！🧶';
