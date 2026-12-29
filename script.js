@@ -28,16 +28,32 @@ function growthOf(p){
  const stage=GROWTH_STAGES[index],next=GROWTH_STAGES[index+1]||null;
  return {count,stage,next,index,progress:next?count-stage.min:1,max:next?next.min-stage.min:1};
 }
+// Bond Level begins at the permanent Starlight Companion milestone and continues forever.
+const BOND_MILESTONES=Object.freeze([240,360,500,700,1000,1200,1500,2000,3000]);
+function bondOf(count){
+ if(count<240)return {level:0,current:0,next:240,progress:count,max:240,unlocked:false};
+ for(let i=0;i<BOND_MILESTONES.length;i++){
+  const current=BOND_MILESTONES[i],next=BOND_MILESTONES[i+1];
+  if(next!==undefined&&count<next)return {level:i+1,current,next,progress:count-current,max:next-current,unlocked:true};
+ }
+ const level=9+Math.floor((count-3000)/1000),current=3000+(level-9)*1000,next=current+1000;
+ return {level,current,next,progress:count-current,max:1000,unlocked:true};
+}
 function renderGrowth(p){
  const g=growthOf(p),label=$('pet-growth-label');
  if(!label)return; // Safe during deployment of the new HTML.
  label.textContent=g.stage.icon+' '+g.stage.name;
  $('pet-growth-count').textContent='累計照顧 '+g.count.toLocaleString('zh-TW')+' 次';
  $('pet-growth-progress').max=g.max;$('pet-growth-progress').value=g.progress;
- $('pet-growth-next').textContent=g.next?'再照顧 '+(g.next.min-g.count)+' 次，解鎖 '+g.next.name:'已解鎖全部成長階段 ♡';
+ $('pet-growth-next').textContent=g.next?'再照顧 '+(g.next.min-g.count)+' 次，解鎖 '+g.next.name:'永久成長階段已全部解鎖 ♡';
  $('pet-stage').dataset.growth=g.stage.key;
+ const bond=bondOf(g.count),bondLabel=$('pet-bond-level'),bondCount=$('pet-bond-count'),bondProgress=$('pet-bond-progress'),bondNext=$('pet-bond-next');
+ if(bondLabel)bondLabel.textContent=bond.unlocked?'Bond Lv. '+bond.level:'尚未解鎖';
+ if(bondCount)bondCount.textContent=bond.unlocked?'累計照顧 '+g.count.toLocaleString('zh-TW')+' 次':'星光伴侶後開啟';
+ if(bondProgress){bondProgress.max=bond.max;bondProgress.value=bond.progress;}
+ if(bondNext)bondNext.textContent=bond.unlocked?'再照顧 '+(bond.next-g.count)+' 次，升級至 Bond Lv. '+(bond.level+1):'達到 240 次照顧，解鎖陪伴等級';
 }
-function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=growthOf(p).index;const isCareAction=['feed','play','pat','clean','rest','hug'].includes(action);if(isCareAction)p.careCount=careCount(p)+1;let message='',effect='',applied=true;
+function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=growthOf(p).index,beforeBond=bondOf(careCount(p)).level;const isCareAction=['feed','play','pat','clean','rest','hug'].includes(action);if(isCareAction)p.careCount=careCount(p)+1;let message='',effect='',applied=true;
  switch(action){
  case 'feed':if(p.hp>=99.5){message='羅貓貓～肚肚已經飽飽了，但還想再黏你一下！♡';effect='♡';applied=false;break;}p.hp=clamp(p.hp+22);p.happy=clamp(p.happy+3);p.lastFedAt=now;p.teaReminderShownFor=0;message='謝謝羅貓貓餵我！吃飽飽就有力氣窩在你旁邊，陪你一整天～♡';effect='🐟';break;
  case 'play':if(p.mp<15||p.hp<20){message='羅貓貓先陪我休息一下嘛……充飽電再一起玩！♡';effect='💤';applied=false;break;}p.mp=clamp(p.mp-15);p.hp=clamp(p.hp-5);p.hygiene=clamp(p.hygiene-5);p.happy=clamp(p.happy+18);message='耶！最喜歡跟羅貓貓玩了！玩完也要靠著你，不可以跑太遠喔～♡';effect='🧶';break;
@@ -46,7 +62,7 @@ function petAction(raw,action,now){const p=advancePet(raw,now),beforeGrowth=grow
  case 'rest':applied=p.mp<99.5;p.mp=clamp(p.mp+25);message=applied?'羅貓貓陪我睡一下嘛……我要靠著你睡，醒來第一個還要討摸摸！':'睡飽飽了！我又有精神黏著羅貓貓了，先討一個抱抱充電♡';effect='💤';break;
  case 'hug':applied=p.happy<99.5;p.happy=clamp(p.happy+16);message='呀——羅貓貓抱抱！我要把臉埋進你懷裡呼嚕呼嚕……再抱久一點嘛，我最喜歡黏著你了♡';effect='🫂';break;
  default:applied=false;message='今天也一起冒險吧！♡';
- }if(applied){const level=Math.floor(p.xp/100);p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';}const growth=growthOf(p);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}return {state:p,message,effect,applied};
+ }if(applied){const level=Math.floor(p.xp/100);p.xp=Math.min(100000000,p.xp+5);message+=' +5 XP';if(Math.floor(p.xp/100)>level)message+=' · 升級了！';}const growth=growthOf(p),bond=bondOf(growth.count);if(growth.index>beforeGrowth){message+=' · 成長解鎖：'+growth.stage.name+'！♡';effect='✦';}if(bond.level>beforeBond){message+=' · 陪伴升級：Bond Lv. '+bond.level+'！♡';effect='✧';}return {state:p,message,effect,applied};
 }
 const petDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const togetherDays=(start,now)=>Math.max(1,ordinal(petDate(now))-ordinal(petDate(start))+1);
