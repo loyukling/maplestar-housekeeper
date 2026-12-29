@@ -40,3 +40,16 @@
 .pet-stage[data-action="hug"] .pet-character{animation:cat-hop .38s ease-in-out 3}
 .pet-stage[data-action="hug"] .cat-eye{height:3px;top:45px;animation:none;border-radius:8px}
 @media(max-width:380px){.pet-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Autonomous idle companion: 黃貓貓 takes a nap or explores after 30 minutes. */
+.pet-stage[data-autonomous="sleeping"]{background:linear-gradient(#8398b4 0%,#b9c8cf 53%,#9ebc91 53%)}
+.pet-stage[data-autonomous="sleeping"] .pet-character{animation:cat-breathe 2.8s ease-in-out infinite}
+.pet-stage[data-autonomous="sleeping"] .cat-eye{height:3px;top:45px;animation:none;border-radius:8px}
+.pet-stage[data-autonomous="sleeping"] .pet-spark{opacity:.35}
+.pet-stage[data-autonomous="sleeping"]::after{content:"💤  Z z z";position:absolute;z-index:5;top:26%;left:58%;font-size:clamp(20px,5vw,32px);font-weight:700;color:#fff8d8;text-shadow:0 2px 5px #52627c;animation:pet-float 3s ease-in-out infinite;pointer-events:none}
+.pet-stage[data-autonomous="playing"] .pet-character{opacity:0;transform:translateY(15px) scale(.75);transition:opacity .5s,transform .5s}
+.pet-stage[data-autonomous="playing"] .pet-pat{opacity:.25}
+.pet-stage[data-autonomous="playing"]::after{content:"🐾 黃貓貓跑去森林探險了！  \A 等羅貓貓回來再一起玩 ♡";white-space:pre-line;position:absolute;z-index:5;left:12%;right:12%;top:42%;padding:14px 10px;border:1px solid #fff9d8;background:#fffdf0df;border-radius:16px;text-align:center;color:#5d684c;font-size:clamp(14px,3.8vw,19px);font-weight:700;line-height:1.8;box-shadow:0 4px 14px #45634a25;pointer-events:none}
+.pet-stage[data-autonomous="playing"] .pet-touch-hint{opacity:.65}
+@media(prefers-reduced-motion:reduce){.pet-stage[data-autonomous]::after{animation:none}.pet-stage[data-autonomous="playing"] .pet-character{transition:none}}
