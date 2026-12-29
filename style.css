@@ -196,3 +196,25 @@
 
 /* Gentle in-house Taiwan holiday reminder */
 .pet-speech.holiday-reminder{background:#fff0c9;border:1px solid #d8ad68;box-shadow:inset 3px 0 #d49a48;color:#684d2d;font-weight:700}
+
+
+/* Compact desktop dashboard: reduce vertical scrolling without shrinking the pet */
+@media(min-width:820px){
+ main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:16px;row-gap:8px;align-items:start}
+ main>header,main>#coupon-detail-panel,main>.banner,main>.stats,main>#status,main>#events,main>.valentine-gift{grid-column:1/-1}
+ main>#virtual-pet{grid-column:1;grid-row:2;margin:8px 0}
+ main>#dashboard-side{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+ #dashboard-side>section{margin:0;padding:12px;min-width:0}
+ #dashboard-side>#quest-panel{grid-column:1/-1}
+ #dashboard-side>#coupon-panel{grid-column:1}
+ #dashboard-side>#taiwan-holidays{grid-column:2}
+ main>#coupon-detail-panel{margin-top:8px}
+}
+@media(min-width:820px){
+ main>header{margin-bottom:4px}
+ main>section,main>.banner{margin-top:8px;margin-bottom:8px}
+}
+@media(max-width:819px){
+ main{padding:10px}
+ section,.banner{padding:13px;margin:9px 0}
+}
